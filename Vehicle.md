@@ -11,10 +11,10 @@ Here the list of software packages and their versions vehicle server has
 
 ## Vehicle sensors and systems firmware versions
 
-- **Ouster Lida**r: TODO
+- **Ouster Lidar**: TODO
 - **Velodyne Left**: TODO
 - **Velodyne Right**: TODO
 - **Novatel GPS**: TODO
 - **Dataspeed DBW**: TODO
-- **NetGear Switc**h: TODO
+- **NetGear Switch**: TODO
 - **ROUTER XYZ:** TODO
