@@ -18,3 +18,147 @@ Here the list of software packages and their versions vehicle server has
 - **Dataspeed DBW**: TODO
 - **NetGear Switch**: TODO
 - **ROUTER XYZ:** TODO
+
+### Vehicle USB and Ethernet devices
+
+```
+devices:
+  - name: camera_trigger
+    device_lookup:
+      idVendor: '1234'
+      idProduct: '0006'
+  - name: camera_trigger_serial
+    device_lookup:
+      idVendor: '0483'
+      idProduct: 374b
+  - name: dataspeed_can
+    device_lookup:
+      idVendor: '6923'
+      idProduct: '0112'
+  - name: pico_temperature_sensor
+    device_lookup:
+      idVendor: 0ce9
+  - name: imu-front
+    device_lookup:
+      idVendor: '0483'
+      idProduct: '5740'
+      subsystem: tty
+  - name: fsp_l
+    device_lookup:
+      serial: 010AF85B
+  - name: fsp_r
+    device_lookup:
+      serial: 010AF85C
+  - name: lspf_l
+    device_lookup:
+      serial: 010AF859
+  - name: lspf_r
+    device_lookup:
+      serial: 010AF83B
+  - name: rspf_l
+    device_lookup:
+      serial: 010AF835
+  - name: rspf_r
+    device_lookup:
+      serial: 010AF857
+  - name: lspr_l
+    device_lookup:
+      serial: 010C6FB0
+  - name: lspr_r
+    device_lookup:
+      serial: 010AF868
+  - name: rspr_l
+    device_lookup:
+      serial: 010AF838
+  - name: rspr_r
+    device_lookup:
+      serial: 010AF839
+  - name: rsp_l
+    device_lookup:
+      serial: 010AF842
+  - name: rsp_r
+    device_lookup:
+      serial: 010AF841
+dns: 172.31.0.1
+
+
+ - kind: ping_ip
+    description: Novatel GNSS receiver
+    score: 30
+    remedy: Confirm it's powered through the PDS (and that the power light is on on
+      the unit). Confirm ethernet connected. Failing that, power cycle unit, file
+      a bug report
+    ip_address: 172.31.0.90
+  - kind: ping_ip
+    description: Ouster (Top)
+    score: 60
+    remedy: Confirm powered through PDS. Then confirm ethernet connection
+    ip_address: 172.31.2.10
+  - kind: ping_ip
+    description: Velodyne (Left)
+    score: 10
+    remedy: Confirm powered through PDS. Then confirm ethernet connection
+    ip_address: 172.31.2.2
+  - kind: ping_ip
+    description: Velodyne (Right)
+    score: 10
+    remedy: Confirm powered through PDS. Then confirm ethernet connection
+    ip_address: 172.31.2.3
+  - kind: ping_ip
+    description: Radar Gateway
+    score: 30
+    remedy: Plug it in
+    ip_address: 10.1.0.81
+  - kind: ping_ip
+    description: Radar Sensor 0
+    score: 5
+    remedy: Confirm the radar system is powered through the PDS. Confirm radar ethernet
+      connected. Then confirm individual sensor connections
+    ip_address: 10.1.1.0
+  - kind: ping_ip
+    description: Radar Sensor 1
+    score: 5
+    remedy: Confirm the radar system is powered through the PDS. Confirm radar ethernet
+      connected. Then confirm individual sensor connections
+    ip_address: 10.1.1.1
+  - kind: ping_ip
+    description: Radar Sensor 2
+    score: 5
+    remedy: Confirm the radar system is powered through the PDS. Confirm radar ethernet
+      connected. Then confirm individual sensor connections
+    ip_address: 10.1.1.2
+  - kind: ping_ip
+    description: Radar Sensor 3
+    score: 5
+    remedy: Confirm the radar system is powered through the PDS. Confirm radar ethernet
+      connected. Then confirm individual sensor connections
+    ip_address: 10.1.1.3
+  - kind: ping_ip
+    description: Radar Sensor 4
+    score: 5
+    remedy: Confirm the radar system is powered through the PDS. Confirm radar ethernet
+      connected. Then confirm individual sensor connections
+    ip_address: 10.1.1.4
+  - kind: ping_ip
+    description: Radar Sensor 5
+    score: 5
+    remedy: Confirm the radar system is powered through the PDS. Confirm radar ethernet
+      connected. Then confirm individual sensor connections
+    ip_address: 10.1.1.5
+  - kind: ping_ip
+    description: Radar Sensor 6
+    score: 5
+    remedy: Confirm the radar system is powered through the PDS. Confirm radar ethernet
+      connected. Then confirm individual sensor connections
+    ip_address: 10.1.1.6
+  - kind: ping_ip
+    description: Radar Sensor 7
+    score: 5
+    remedy: Confirm the radar system is powered through the PDS. Confirm radar ethernet
+      connected. Then confirm individual sensor connections
+    ip_address: 10.1.1.7
+
+```
+
+
+
