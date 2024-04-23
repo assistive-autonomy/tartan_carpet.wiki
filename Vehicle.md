@@ -1,3 +1,8 @@
+## Vehicle server specs
+- **GPU**: 8 x NVIDIA GTX 1080
+- **RAM**: 188 GB
+- 
+
 ## Vehicle software
 
 Here the list of software packages and their versions vehicle server has
@@ -5,7 +10,8 @@ Here the list of software packages and their versions vehicle server has
 - **Cent OS 7:** `centos-release-7-6.1810.2.el7.centos.x86_64`
 - **Kernel**: TODO
 - **Docker**: `version 18.09.6, build 481bc77156`
-- **NVIDIA CUDA Driver**: TODO
+- **NVIDIA CUDA Driver**: 460.84
+- **NVIDIA CUDA**: 11.2
 
 
 
@@ -18,6 +24,8 @@ Here the list of software packages and their versions vehicle server has
 - **Dataspeed DBW**: TODO
 - **NetGear Switch**: TODO
 - **ROUTER XYZ:** TODO
+
+
 
 ### Vehicle USB and Ethernet devices
 
