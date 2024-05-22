@@ -1,5 +1,5 @@
 ## Vehicle server specs
-- **GPU**: 8 x  [GeForce GTX 1080 Ti](https://www.nvidia.com/en-gb/geforce/graphics-cards/geforce-gtx-1080-ti/specifications/)Ti (11 GB)
+- **GPU**: 8 x  [GeForce GTX 1080 Ti](https://www.nvidia.com/en-gb/geforce/graphics-cards/geforce-gtx-1080-ti/specifications/) (11 GB)
 - **RAM**: 188 GB
 
 ## Vehicle software
