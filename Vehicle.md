@@ -1,5 +1,5 @@
 ## Vehicle server specs
-- **GPU**: 8 x NVIDIA GTX 1080
+- **GPU**: 8 x NVIDIA GTX 1080 Ti
 - **RAM**: 188 GB
 
 ## Vehicle software
