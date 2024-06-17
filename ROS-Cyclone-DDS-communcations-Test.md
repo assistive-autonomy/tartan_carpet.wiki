@@ -2,7 +2,7 @@
 
 The objective of this analysis is to calculate two key metrics:
 1. **Latency**: The time it takes for a message produced by a sensor driver to reach an _analyser_ node.
-2. **Cyclic Time**: The time it takes for the driver to produce a new message.
+2. **Cyclic Time**: The time it takes for the driver to produce a new message. This is equivalent to `1/sensor_frequency`
 
 ### Sensor Drivers
 - Ouster
