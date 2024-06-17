@@ -53,7 +53,7 @@ Both nodes are launched in different `component_containers`, resulting in differ
 ```
 
 
-**With Inter-process Communication (Iceoryx-RouDI)**
+**With Inter-process Communication (Iceoryx-RouDi)**
 
 ```bash
 [INFO] [1718642649.946398164] [analyser]: Pointcloud delay:       Avg: 6.632 ms, Std: 0.182 ms,  Min: 6.456 ms, Max: 7.048 ms, Samples: 10
