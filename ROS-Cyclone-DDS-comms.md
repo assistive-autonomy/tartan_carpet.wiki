@@ -1,3 +1,8 @@
+## Test Description
+The objective of this anlysiss is to compare message latency and cyclic time across the between a sensors driver and an _analyser_ node. 
+
+The nodes can be running in different processes or they can be run on the same one via `component_container`
+
 # Ouster Lidar
 
 Hardware: Intel i7-11800 up to 4.6 Hz (Hector's Laptop)
@@ -10,8 +15,7 @@ Msg payload: 12.8 Mib
 
 Msg bandwith: ~126 MiB/s
 
-## Test Description
-The objective of this anlysiss is to compare latency and cyclic time between the Ouster ROS2 driver and another node. The nodes can be running in different processes or they can be run on the same one via `component_container`
+
 
 ### Ouster Driver -> Pointcloud Subscriber  (No Inter-process communcation)
 
