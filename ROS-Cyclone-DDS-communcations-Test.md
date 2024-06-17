@@ -25,14 +25,11 @@ The nodes can either run in different processes or within the same process using
 - **Message Payload**: 12.8 MiB
 - **Message Bandwidth**: ~126 MiB/s
 
-### Node Configuration
-**Ouster Driver -> Analyser (No Inter-process Communication)**
+### Driver -> Analsyser (Different containers)
 Both nodes are launched in different `component_containers`, resulting in different process IDs.
 
----
+**Without Inter-process Communication**
 
-
-Both nodes were launched in diffenet component_containers and thus they will have different process id:
 ```bash
 [INFO] [1718641672.584598416] [analyser]: Pointcloud delay:       Avg: 13.885 ms, Std: 4.394 ms,  Min: 10.207 ms, Max: 24.437 ms, Samples: 10
 [INFO] [1718641672.584714708] [analyser]: Pointcloud cyclic time:         Avg: 97.191 ms, Std: 4.305 ms,  Min: 86.290 ms, Max: 101.741 ms, Samples: 10
@@ -54,3 +51,7 @@ Both nodes were launched in diffenet component_containers and thus they will hav
 [INFO] [1718641680.585363797] [analyser]: Pointcloud cyclic time:         Avg: 100.014 ms, Std: 0.497 ms,  Min: 99.029 ms, Max: 100.881 ms, Samples: 10
 
 ```
+
+
+**With Inter-process Communication (Iceoryx-RouDI)**
+
