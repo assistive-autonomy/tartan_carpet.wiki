@@ -55,6 +55,8 @@ Both nodes are launched in different `component_containers`, resulting in differ
 
 **With Inter-process Communication (Iceoryx-RouDi)**
 
+Around 30-40 % less latency 
+
 ```bash
 [INFO] [1718642649.946398164] [analyser]: Pointcloud delay:       Avg: 6.632 ms, Std: 0.182 ms,  Min: 6.456 ms, Max: 7.048 ms, Samples: 10
 [INFO] [1718642649.946446467] [analyser]: Pointcloud cyclic time:         Avg: 99.983 ms, Std: 0.285 ms,  Min: 99.505 ms, Max: 100.513 ms, Samples: 10
