@@ -1,10 +1,13 @@
 # Ouster Lidar
 
 Hardware: Intel i7-11800 up to 4.6 Hz (Hector's Laptop)
+
 CPU governance: `performance`
 
 Topic: `/sensor/lidar/top/points`
+
 Msg payload: 12.8 Mib
+
 Msg bandwith: ~126 MiB/s
 
 ## Test Description
