@@ -1,23 +1,36 @@
 ## Test Description
-The objective of this anlysiss is to compare message latency and cyclic time across the between a sensors driver and an _analyser_ node. 
 
-The nodes can be running in different processes or they can be run on the same one via `component_container`
+The objective of this analysis is to calculate two key metrics:
+1. **Latency**: The time it takes for a message produced by a sensor driver to reach an _analyser_ node.
+2. **Cyclic Time**: The time it takes for the driver to produce a new message.
 
-# Ouster Lidar
+### Sensor Drivers
+- Ouster
+- Velodyne
+- Flir Cameras
 
-Hardware: Intel i7-11800 up to 4.6 Hz (Hector's Laptop)
-
-CPU governance: `performance`
-
-Topic: `/sensor/lidar/top/points`
-
-Msg payload: 12.8 Mib
-
-Msg bandwith: ~126 MiB/s
+### Hardware
+- **Processor**: Intel i7-11800 (up to 4.6 GHz, Hector's Laptop)
+- **CPU Governance**: `performance`
 
 
+The nodes can either run in different processes or within the same process using a `component_container`.
 
-### Ouster Driver -> Pointcloud Subscriber  (No Inter-process communcation)
+---
+
+## Ouster Lidar
+
+### Topic
+- **Name**: `/sensor/lidar/top/points`
+- **Message Payload**: 12.8 MiB
+- **Message Bandwidth**: ~126 MiB/s
+
+### Node Configuration
+**Ouster Driver -> Analyser (No Inter-process Communication)**
+Both nodes are launched in different `component_containers`, resulting in different process IDs.
+
+---
+
 
 Both nodes were launched in diffenet component_containers and thus they will have different process id:
 ```bash
