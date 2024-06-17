@@ -20,8 +20,8 @@ The nodes can either run in different processes or within the same process using
 
 ## Ouster Lidar
 
-### Topic
-- **Name**: `/sensor/lidar/top/points`
+### Msg Details
+- **Topic**: `/sensor/lidar/top/points`
 - **Message Payload**: 12.8 MiB
 - **Message Bandwidth**: ~126 MiB/s
 
@@ -85,3 +85,11 @@ Around 30-40 % less latency
 [INFO] [1718642661.945978492] [analyser]: Pointcloud delay:       Avg: 6.731 ms, Std: 0.132 ms,  Min: 6.525 ms, Max: 6.877 ms, Samples: 10
 [INFO] [1718642661.946030487] [analyser]: Pointcloud cyclic time:         Avg: 99.982 ms, Std: 0.067 ms,  Min: 99.890 ms, Max: 100.102 ms, Samples: 10
 ```
+
+### Driver -> Analsyser (Same component container)
+
+**`use_intra_process_comms=False`**
+TODO
+
+**`use_intra_process_comms=True`**
+TODO
