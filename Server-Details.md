@@ -25,5 +25,5 @@
 5
 - Serial: C4180ANO9ND O704
 - hardware (ethernet interfaces) address:
-  - enp129s0f0: 
-  - enp129s0f1: 
+  - enp129s0f0: ac:1f:6b:8a:50:8c
+  - enp129s0f1: ac:1f:6b:8a:50:8d
