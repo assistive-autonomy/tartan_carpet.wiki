@@ -19,8 +19,8 @@
 4
 - Serial: C4180AH09ND 0201
 - hardware (ethernet interfaces) address:
-  - enp129s0f0: 
-  - enp129s0f1: 
+  - enp129s0f0: ac:1f:6b:8a:e1:5e
+  - enp129s0f1: ac:1f:6b:8a:e1:5f
 
 5
 - Serial: C4180ANO9ND O704
