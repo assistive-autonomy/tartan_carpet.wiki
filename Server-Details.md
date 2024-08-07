@@ -13,8 +13,8 @@
 3
 - Serial: C4180AG30NA 0073
 - hardware (ethernet interfaces) address:
-  - enp129s0f0: 
-  - enp129s0f1: 
+  - enp129s0f0: ac:1f:6b:2c:d9:60
+  - enp129s0f1: ac:1f:6b:2c:d9:61
 
 4
 - Serial: C4180AH09ND 0201
