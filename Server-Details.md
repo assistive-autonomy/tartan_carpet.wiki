@@ -4,25 +4,25 @@
   - enp129s0f0: AC:1F:6B:89:B0:F4
   - enp129s0f1: AC:1F:6B:89:B0:F5
 
-
-
+2
 - Serial: C4180AG45NA 0365
 - hardware (ethernet interfaces) address:
   - enp129s0f0: 
   - enp129s0f1: 
 
-
+3
 - Serial: C4180AG30NA 0073
 - hardware (ethernet interfaces) address:
   - enp129s0f0: 
   - enp129s0f1: 
 
+4
 - Serial: C4180AH09ND 0201
 - hardware (ethernet interfaces) address:
   - enp129s0f0: 
   - enp129s0f1: 
 
-
+5
 - Serial: C4180ANO9ND O704
 - hardware (ethernet interfaces) address:
   - enp129s0f0: 
