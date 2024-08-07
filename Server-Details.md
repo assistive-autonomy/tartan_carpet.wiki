@@ -7,8 +7,8 @@
 2
 - Serial: C4180AG45NA 0365
 - hardware (ethernet interfaces) address:
-  - enp129s0f0: 
-  - enp129s0f1: 
+  - enp129s0f0: 0c:c4:7a:bd:c4:b4
+  - enp129s0f1: 0c:c4:7a:bd:c4:b5
 
 3
 - Serial: C4180AG30NA 0073
