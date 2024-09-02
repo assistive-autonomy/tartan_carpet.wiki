@@ -9,8 +9,8 @@ Here the list of software packages and their versions vehicle server has
 - **Cent OS 7:** `centos-release-7-6.1810.2.el7.centos.x86_64`
 - **Kernel**: `5.4.147-1.el7.elrepo.x86_64`
 - **Docker**: `version 18.09.6, build 481bc77156`
-- **NVIDIA CUDA Driver**: 460.84
-- **NVIDIA CUDA**: 11.2
+- **NVIDIA CUDA Driver**: `460.84`
+- **NVIDIA CUDA**: `11.2`
 
 `Linux version 5.4.147-1.el7.elrepo.x86_64 (mockbuild@Build64R7) (gcc version 9.3.1 20200408 (Red Hat 9.3.1-2) (GCC)) #1 SMP Thu Sep 16 08:39:39 EDT 202`
 
