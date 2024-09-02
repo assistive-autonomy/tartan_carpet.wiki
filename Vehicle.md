@@ -12,6 +12,7 @@ Here the list of software packages and their versions vehicle server has
 - **NVIDIA CUDA Driver**: 460.84
 - **NVIDIA CUDA**: 11.2
 
+`Linux version 5.4.147-1.el7.elrepo.x86_64 (mockbuild@Build64R7) (gcc version 9.3.1 20200408 (Red Hat 9.3.1-2) (GCC)) #1 SMP Thu Sep 16 08:39:39 EDT 202`
 
 
 ## Vehicle sensors and systems firmware versions
