@@ -17,6 +17,37 @@ Here the list of software packages and their versions vehicle server has
 ## SSDs Configuration
 
 ```bash
+[seb_adm@core5 ~]$ lsblk -f
+NAME                       FSTYPE      LABEL       UUID                                   MOUNTPOINT
+loop1                      squashfs                                                       /var/lib/snapd/snap/snapd/21759
+sdf                        vfat        NODE_F767ZI 2702-1974                              
+sdd                                                                                       
+└─sdd1                     LVM2_member             cHqZR0-N3Co-5dZy-K832-EBnd-US70-gNgBjF 
+  └─vg01-recorded_datasets xfs                     ef40d79a-6172-45eb-bbd8-1594844a03b1   /recorded_datasets
+sdb                                                                                       
+└─sdb1                     LVM2_member             dwePEy-noc6-YYS0-Q3O8-lbhQ-LMyy-t73oqZ 
+  ├─vg00-data_ssd          xfs                     d680f424-4579-4240-ac70-55d8cd3ba0a6   /data_ssd
+  └─vg00-docker            xfs                     dea71948-b6c0-4355-8d28-d704e976a3d5   /var/lib/docker
+loop2                      squashfs                                                       /var/lib/snapd/snap/core20/2318
+loop0                      squashfs                                                       /var/lib/snapd/snap/starship/2695
+sde                                                                                       
+└─sde1                     LVM2_member             IUwuTf-5bcP-Pros-LTpR-89Ff-Z6dS-MyCwij 
+  └─vg01-recorded_datasets xfs                     ef40d79a-6172-45eb-bbd8-1594844a03b1   /recorded_datasets
+sdc                                                                                       
+└─sdc1                     LVM2_member             nsY7aV-0Khf-qtgh-R3gO-OYjz-egTM-dYZdZJ 
+  └─vg01-recorded_datasets xfs                     ef40d79a-6172-45eb-bbd8-1594844a03b1   /recorded_datasets
+sda                                                                                       
+├─sda2                     xfs                     aca476e3-de84-4c4f-a776-c311d1cd065b   /boot
+├─sda3                     LVM2_member             sUR3sw-g67U-d2xr-xbYm-Emph-j8cL-GzTM65 
+│ ├─vg00-swap0             swap                    a574c11c-260b-4f08-9ca9-22b0bfb99864   [SWAP]
+│ ├─vg00-data_ssd          xfs                     d680f424-4579-4240-ac70-55d8cd3ba0a6   /data_ssd
+│ ├─vg00-root              xfs                     278c1a07-30b9-4e00-b66b-9e28a608cc66   /
+│ ├─vg00-home              xfs                     81b331c2-c539-491f-99d6-19674d565d15   /home
+│ └─vg00-docker            xfs                     dea71948-b6c0-4355-8d28-d704e976a3d5   /var/lib/docker
+└─sda1                     vfat                    19D7-237E                              /boot/efi
+```
+
+```bash
 [seb_adm@core5 ~]$ sudo lshw -short -C disk
 H/W path                 Device          Class          Description
 ===================================================================
