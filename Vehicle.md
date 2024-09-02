@@ -14,7 +14,22 @@ Here the list of software packages and their versions vehicle server has
 
 `Linux version 5.4.147-1.el7.elrepo.x86_64 (mockbuild@Build64R7) (gcc version 9.3.1 20200408 (Red Hat 9.3.1-2) (GCC)) #1 SMP Thu Sep 16 08:39:39 EDT 202`
 
+## SSDs Configuration
 
+```bash
+[seb_adm@core5 ~]$ sudo lshw -short -C disk
+H/W path                 Device          Class          Description
+===================================================================
+/0/100/11.4/0.0.0        /dev/sda        disk           480GB SDLF1DAR-480G-1H
+/0/100/14/0/9/4/0.0.0    /dev/sdf        disk           2134KB microcontroller
+/0/100/14/0/9/4/0.0.0/0  /dev/sdf        disk           2134KB 
+/0/100/1f.2/0            /dev/sdb        disk           480GB SDLF1DAR-480G-1H
+/0/100/1f.2/1            /dev/sdc        disk           1920GB INTEL SSDSC2KB01
+/0/100/1f.2/2            /dev/sdd        disk           1920GB INTEL SSDSC2KB01
+/0/100/1f.2/3            /dev/sde        disk           1920GB INTEL SSDSC2KB01
+[seb_adm@core5 ~]$ 
+
+```
 ## Vehicle sensors and systems firmware versions
 
 - **Ouster Lidar**: TODO
