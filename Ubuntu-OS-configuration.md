@@ -51,3 +51,27 @@ Ubuntu uses Netplan to configure networks based on YAML files
 
 ## Configuring enp129s0f1
 
+Based on CentOS `ifcfg-enp129s0f1` and `route-enp129s0f1` configuration files:
+
+```bash
+
+# ifcfg-enp129s0f1
+
+DEVICE="enp129s0f1"
+TYPE="Ethernet"
+ONBOOT="yes"
+BOOTPROTO="static"
+IPADDR="172.31.0.1"
+NETMASK="255.255.0.0"
+NM_CONTROLLED="no"
+IPV6INIT="no"
+ZONE="sensor-lan"
+DEFROUTE="no"
+ETHTOOL_OPTS="-L ${DEVICE} combined 16; -A ${DEVICE} autoneg off tx off rx off"
+```
+
+```bash
+# route-enp129s0f1
+0.2.0.0/16 dev enp129s0f1
+
+```
