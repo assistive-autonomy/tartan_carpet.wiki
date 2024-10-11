@@ -8,7 +8,7 @@ In order to configure the network properly, we need to migrate the configuration
 
 The sever neeeds two configurations: the network interface and the dhcp server. 
 
-CentOS7 ifconfig output:
+CentOS7 `ifconfig` output:
 
 ```bash
 enp129s0f0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
@@ -43,3 +43,11 @@ enp129s0f1.101: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
         TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
 
 ```
+
+We need to recplicate this settings in Ubuntu.
+
+
+Ubuntu uses Netplan to configure networks based on YAML files
+
+## Configuring enp129s0f1
+
