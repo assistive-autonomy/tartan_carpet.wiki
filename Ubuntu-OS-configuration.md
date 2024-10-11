@@ -75,3 +75,27 @@ ETHTOOL_OPTS="-L ${DEVICE} combined 16; -A ${DEVICE} autoneg off tx off rx off"
 0.2.0.0/16 dev enp129s0f1
 
 ```
+
+
+Ubuntu 24.04 by default sets both `enp129s0f1` and `enp129s0f0` both to be DHCP4 clients by default due to Cloud configuration (???) and automatically defines `/etc/netplan/50-cloud-init.yaml`:
+
+```bash
+# This file is generated from information provided by the datasource.  Changes
+# to it will not persist across an instance reboot.  To disable cloud-init's
+# network configuration capabilities, write a file
+# /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg with the following:
+# network: {config: disabled}
+network:
+    ethernets:
+        enp129s0f0:
+            dhcp4: true
+        enp129s0f1:
+            dhcp4: true
+    version: 2
+
+```
+
+As per file description, we created a `/etc/cloud/cloud.cfg.d/99-disable-network-config.cfg` file with the `network: {config: disabled}`
+
+
+
