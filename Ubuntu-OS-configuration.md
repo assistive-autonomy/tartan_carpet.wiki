@@ -97,5 +97,27 @@ network:
 
 As per file description, we created a `/etc/cloud/cloud.cfg.d/99-disable-network-config.cfg` file with the `network: {config: disabled}`
 
+But also the contents inside `50-cloud-init.yaml` file was commented as has been caused issues and clashes with the target configuration which is deactivate dhcp4 client on enp129s0f1
 
+
+A 40_lxo_network_config.yaml file was created with `chmod 600` to avoid warnings:
+
+```bash
+
+network:
+  version: 2
+  ethernets:
+    enp129s0f0:
+      dhcp4: true
+    enp129s0f1:
+      addresses:
+        - 172.31.0.1/16 # /16 corresponds to a subnet mask of 255.255.0.0
+      dhcp4: false
+      dhcp6: false
+      routes:
+        - to: default
+          via: 172.31.0.1
+```
+
+Changes are applied with `sudo netplan apply`
 
