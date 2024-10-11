@@ -97,10 +97,10 @@ network:
 
 As per file description, we created a `/etc/cloud/cloud.cfg.d/99-disable-network-config.cfg` file with the `network: {config: disabled}`
 
-But also the contents inside `50-cloud-init.yaml` file was commented as has been caused issues and clashes with the target configuration which is deactivate dhcp4 client on enp129s0f1
+But also the contents inside `50-cloud-init.yaml` file was commented as clashes with the target configuration which is deactivating dhcp4 client on enp129s0f1
 
 
-A 40_lxo_network_config.yaml file was created with `chmod 600` to avoid warnings:
+A `40_lxo_network_config.yaml` file was created with `chmod 600` to avoid warnings:
 
 ```bash
 
@@ -119,5 +119,7 @@ network:
           via: 172.31.0.1
 ```
 
-Changes are applied with `sudo netplan apply`
+Changes are applied with `sudo netplan apply`.
+
+This ubuntu netlplan tutorial suggests using `renderer: networkd` however, this casues issues on the configuration and it was omitted. This will cause the `NetworkManager` to use it
 
