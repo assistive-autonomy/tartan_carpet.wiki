@@ -214,5 +214,78 @@ dns: 172.31.0.1
 
 ```
 
+## Services runnng in CentOS
+
+```bash
+[seb_adm@core5 ~]$ systemctl --type=service
+UNIT                                                      LOAD   ACTIVE     SUB          DESCRIPTION
+auditd.service                                            loaded active     running      Security Auditing Service
+blk-availability.service                                  loaded active     exited       Availability of block devices
+chronyd.service                                           loaded active     running      NTP client/server
+containerd.service                                        loaded active     running      containerd container runtime
+crond.service                                             loaded active     running      Command Scheduler
+dbus.service                                              loaded active     running      D-Bus System Message Bus
+dnsmasq-enp129s0f1.service                                loaded active     running      DNSMasq for enp129s0f1
+docker.service                                            loaded active     running      Docker Application Container Engine
+getty@tty1.service                                        loaded active     running      Getty on tty1
+glances.service                                           loaded active     running      Glances XML RPC Service
+gpsd.service                                              loaded active     running      GPS (Global Positioning System) Daemon
+gssproxy.service                                          loaded active     running      GSSAPI Proxy Daemon
+haveged.service                                           loaded active     running      Entropy Daemon based on the HAVEGE algorithm
+irqbalance.service                                        loaded active     running      irqbalance daemon
+iscsi-shutdown.service                                    loaded active     exited       Logout off all iSCSI sessions on shutdown
+kdump.service                                             loaded active     exited       Crash recovery kernel arming
+kmod-static-nodes.service                                 loaded active     exited       Create list of required static device nodes for the current kernel
+lm_sensors.service                                        loaded active     exited       Initialize hardware monitoring sensors
+lvm2-lvmetad.service                                      loaded active     running      LVM2 metadata daemon
+lvm2-monitor.service                                      loaded active     exited       Monitoring of LVM2 mirrors, snapshots etc. using dmeventd or progress polling
+lvm2-pvscan@8:19.service                                  loaded active     exited       LVM2 PV scan on device 8:19
+lvm2-pvscan@8:33.service                                  loaded active     exited       LVM2 PV scan on device 8:33
+lvm2-pvscan@8:49.service                                  loaded active     exited       LVM2 PV scan on device 8:49
+lvm2-pvscan@8:65.service                                  loaded active     exited       LVM2 PV scan on device 8:65
+lvm2-pvscan@8:81.service                                  loaded active     exited       LVM2 PV scan on device 8:81
+madsctld.service                                          loaded active     running      madsctld
+network.service                                           loaded active     exited       LSB: Bring up/down networking
+NetworkManager-wait-online.service                        loaded active     exited       Network Manager Wait Online
+NetworkManager.service                                    loaded active     running      Network Manager
+node-exporter.service                                     loaded activating auto-restart Prometheus exporter for hardware and OS metrics exposed by *NIX kernels, written in Go with pluggable metric collectors.
+oddjobd.service                                           loaded active     running      privileged operations for unprivileged applications
+phc2sys.service                                           loaded active     running      Synchronize system clock or PTP hardware clock (PHC)
+polkit.service                                            loaded active     running      Authorization Manager
+postfix.service                                           loaded active     running      Postfix Mail Transport Agent
+ptp4l.service                                             loaded active     running      Precision Time Protocol (PTP) service
+ptpd2.service                                             loaded active     running      ptpd time precision daemon
+rhel-dmesg.service                                        loaded active     exited       Dump dmesg to /var/log/dmesg
+rhel-domainname.service                                   loaded active     exited       Read and set NIS domainname from /etc/sysconfig/network
+rhel-import-state.service                                 loaded active     exited       Import network configuration from initramfs
+rhel-readonly.service                                     loaded active     exited       Configure read-only root support
+rpc-gssd.service                                          loaded active     running      RPC security service for NFS client and server
+rpcbind.service                                           loaded active     running      RPC bind service
+rsyslog.service                                           loaded active     running      System Logging Service
+sshd.service                                              loaded active     running      OpenSSH server daemon
+sssd.service                                              loaded active     running      System Security Services Daemon
+systemd-fsck@dev-mapper-vg00\x2ddata_ssd.service          loaded active     exited       File System Check on /dev/mapper/vg00-data_ssd
+systemd-fsck@dev-mapper-vg00\x2ddocker.service            loaded active     exited       File System Check on /dev/mapper/vg00-docker
+systemd-fsck@dev-mapper-vg00\x2dhome.service              loaded active     exited       File System Check on /dev/mapper/vg00-home
+systemd-fsck@dev-mapper-vg01\x2drecorded_datasets.service loaded active     exited       File System Check on /dev/mapper/vg01-recorded_datasets
+systemd-journal-flush.service                             loaded active     exited       Flush Journal to Persistent Storage
+systemd-journald.service                                  loaded active     running      Journal Service
+systemd-logind.service                                    loaded active     running      Login Service
+systemd-random-seed.service                               loaded active     exited       Load/Save Random Seed
+systemd-readahead-collect.service                         loaded active     exited       Collect Read-Ahead Data
+systemd-readahead-replay.service                          loaded active     exited       Replay Read-Ahead Data
+systemd-remount-fs.service                                loaded active     exited       Remount Root and Kernel File Systems
+systemd-sysctl.service                                    loaded active     exited       Apply Kernel Variables
+systemd-tmpfiles-setup-dev.service                        loaded active     exited       Create Static Device Nodes in /dev
+systemd-tmpfiles-setup.service                            loaded active     exited       Create Volatile Files and Directories
+systemd-udev-settle.service                               loaded active     exited       udev Wait for Complete Device Initialization
+systemd-udev-trigger.service                              loaded active     exited       udev Coldplug all Devices
+systemd-udevd.service                                     loaded active     running      udev Kernel Device Manager
+systemd-update-utmp.service                               loaded active     exited       Update UTMP about System Boot/Shutdown
+systemd-user-sessions.service                             loaded active     exited       Permit User Sessions
+systemd-vconsole-setup.service                            loaded active     exited       Setup Virtual Console
+tuned.service                                             loaded active     running      Dynamic System Tuning Daemon
+udisks2.service                                           loaded active     running      Disk Manager
+```
 
 
