@@ -169,3 +169,47 @@ average rate: 30.153
 Stopping and running the ros2 driver yields the same result.
 
 What if we turn off and turn on the sensor from the Dataspeed dashboard? ...
+
+After few connection hiccops, the server is able to ping the sensor. The UI took longer than expected to open
+
+We have now more Active and logged warnings
+![Screenshot from 2024-10-18 17-48-47](https://github.com/user-attachments/assets/5c287ad3-3c7b-4ede-88aa-ec07f9c61218)
+
+Lets run the sensor driver and visualisation with foxglove...
+
+After running, bandwith and topic frequency looks normal again
+
+```shell
+root@core5:/opt/ros_ws# ros2 topic bw /sensor/lidar/top/points
+Subscribed to [/sensor/lidar/top/points]
+43.80 MB/s from 10 messages
+        Message size mean: 4.19 MB min: 4.19 MB max: 4.19 MB
+42.85 MB/s from 20 messages
+        Message size mean: 4.19 MB min: 4.19 MB max: 4.19 MB
+42.55 MB/s from 30 messages
+        Message size mean: 4.19 MB min: 4.19 MB max: 4.19 MB
+42.39 MB/s from 40 messages
+        Message size mean: 4.19 MB min: 4.19 MB max: 4.19 MB
+
+root@core5:/opt/ros_ws# ros2 topic hz /sensor/lidar/top/points
+average rate: 10.010
+        min: 0.098s max: 0.101s std dev: 0.00081s window: 11
+average rate: 10.007
+        min: 0.098s max: 0.101s std dev: 0.00066s window: 22
+average rate: 10.003
+        min: 0.098s max: 0.101s std dev: 0.00063s window: 32
+average rate: 10.003
+        min: 0.098s max: 0.101s std dev: 0.00058s window: 43
+root@core5:/opt/ros_ws# 
+```
+
+Lets visualise in foxglove!
+![Screenshot from 2024-10-18 17-55-04](https://github.com/user-attachments/assets/0c758897-c297-4bf1-a6fc-1e40091f6e88)
+
+Lidar looks normal again??
+
+What if we modify the ros2 driver parameters so the lidar runs at max resolution?
+
+
+
+
