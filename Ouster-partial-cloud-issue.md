@@ -1,6 +1,6 @@
 # Ouster partial cloud issue
-
-This issue has appeared before and was techincally solved by migrating from the ros-ouster driver to the official Ouster ROS2 driver. Aditionaly  the sensor firmware was updated.
+![Screenshot from 2024-10-18 17-04-50](https://github.com/user-attachments/assets/bfcdaaa6-0103-4c54-982a-906c56563f6f)
+This issue has appeared before and was techincally solved by migrating from the ros-ouster driver to the official Ouster ROS2 driver. Additionally, the sensor firmware was updated.
 
 
 Lets check Centos7 `ethtool` and `ifconfig` output for `enp129s0f1`
@@ -33,6 +33,7 @@ Settings for enp129s0f1:
         Current message level: 0x00000007 (7)
                                drv probe link
         Link detected: yes
+
 [seb_adm@core5 ~]$ ifconfig enp129s0f1
 enp129s0f1: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
         inet 172.31.0.1  netmask 255.255.0.0  broadcast 172.31.255.255
@@ -44,10 +45,9 @@ enp129s0f1: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
         TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
 ```
 
-The interface reports RX errors and the lidar visualisation looks bad:
-![Screenshot from 2024-10-18 17-04-50](https://github.com/user-attachments/assets/bfcdaaa6-0103-4c54-982a-906c56563f6f)
+The interface reports RX errors and dropped packages 
 
-And ouster UI also reports an `ETHERNET_LINK_BAD` warnning:
+Also, ouster's UI reports an `ETHERNET_LINK_BAD` warnning:
 ![Screenshot from 2024-10-18 17-33-17](https://github.com/user-attachments/assets/4826fc5d-1b92-408e-a947-ae04cb1b274e)
 
  
