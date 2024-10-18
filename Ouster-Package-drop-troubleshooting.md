@@ -76,7 +76,7 @@ The ros2 driver is configured with the following parameters:
     # - TIME_FROM_ROS_TIME: This option uses the time of reception of first
     #                       packet of a LidarScan as the timestamp of the IMU,
     #                       PointCloud2 and LaserScan messages.
-    timestamp_mode: 'TIME_FROM_ROS_TIME'
+    time: 'TIME_FROM_ROS_TIME'
     # ptp_utc_tai_offset[optional]: UTC/TAI offset in seconds to apply when
     # TIME_FROM_PTP_1588 timestamp mode is used.
     ptp_utc_tai_offset: -37.0
@@ -210,6 +210,38 @@ Lidar looks normal again??
 
 What if we modify the ros2 driver parameters so the lidar runs at max resolution?
 
+![Screenshot from 2024-10-18 18-08-57](https://github.com/user-attachments/assets/a8f3a42c-d809-4e35-80fa-b26ddd8a053f)
 
+Looks okay, also topics stats looks okay:
+```shell
+Subscribed to [/sensor/lidar/top/points]
+129.53 MB/s from 9 messages
+        Message size mean: 12.58 MB min: 12.58 MB max: 12.58 MB
+127.57 MB/s from 19 messages
+        Message size mean: 12.58 MB min: 12.58 MB max: 12.58 MB
+126.96 MB/s from 29 messages
+        Message size mean: 12.58 MB min: 12.58 MB max: 12.58 MB
+126.67 MB/s from 39 messages
+        Message size mean: 12.58 MB min: 12.58 MB max: 12.58 MB
+126.50 MB/s from 49 messages
+        Message size mean: 12.58 MB min: 12.58 MB max: 12.58 MB
 
+root@core5:/opt/ros_ws# ros2 topic hz /sensor/lidar/top/points
+average rate: 10.050
+        min: 0.096s max: 0.101s std dev: 0.00133s window: 12
+average rate: 10.027
+        min: 0.096s max: 0.101s std dev: 0.00114s window: 22
+average rate: 10.021
+        min: 0.096s max: 0.102s std dev: 0.00102s window: 33
+average rate: 10.015
+        min: 0.096s max: 0.102s std dev: 0.00095s window: 44
+average rate: 10.012
+        min: 0.092s max: 0.105s std dev: 0.00168s window: 54
+```
+
+Now, lest try to run all the sensors and see if the issue happens again
+
+All good again, Iam even maximising the remotee PC bandwith (~120 MB/s) by visualising the side lidars as well and the ouster points looks  stable, for now...
+
+![Screenshot from 2024-10-18 18-27-04](https://github.com/user-attachments/assets/99df099b-bf57-4c37-99c1-9a62e098f7c7)
 
