@@ -42,3 +42,7 @@ enp129s0f1: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
 The interface reports RX errors and the lidar visualisation looks bad:
 ![Screenshot from 2024-10-18 17-04-50](https://github.com/user-attachments/assets/bfcdaaa6-0103-4c54-982a-906c56563f6f)
 
+And ouster UI also reports an `ETHERNET_LINK_BAD` warnning:
+![Screenshot from 2024-10-18 17-33-17](https://github.com/user-attachments/assets/4826fc5d-1b92-408e-a947-ae04cb1b274e)
+
+ 
