@@ -182,7 +182,7 @@ We have now more Active and logged warnings
 
 Lets run the sensor driver and visualisation with foxglove...
 
-After running, bandwith and topic frequency looks normal again
+Bandwith and topic frequency looks normal again
 
 ```shell
 root@core5:/opt/ros_ws# ros2 topic bw /sensor/lidar/top/points
@@ -208,7 +208,6 @@ average rate: 10.003
 root@core5:/opt/ros_ws# 
 ```
 
-Lets visualise in foxglove!
 ![Screenshot from 2024-10-18 17-55-04](https://github.com/user-attachments/assets/0c758897-c297-4bf1-a6fc-1e40091f6e88)
 
 Lidar looks normal again??
@@ -218,6 +217,7 @@ What if we modify the ros2 driver parameters so the lidar runs at max resolution
 ![Screenshot from 2024-10-18 18-08-57](https://github.com/user-attachments/assets/a8f3a42c-d809-4e35-80fa-b26ddd8a053f)
 
 Looks okay, also topics stats looks okay:
+
 ```shell
 Subscribed to [/sensor/lidar/top/points]
 129.53 MB/s from 9 messages
@@ -246,10 +246,10 @@ average rate: 10.012
 
 Now, lest try to run all the sensors and see if the issue happens again ...
 
-All good again, I'm even maximising the remote PC bandwith (~120 MB/s) by visualising the side lidars as well and the ouster points looks  stable, for now...
+All good?? I'm even maximising the remote PC bandwith (~120 MB/s) by visualising the side lidars as well and the ouster points looks  stable, for now...
 
 ![Screenshot from 2024-10-18 18-27-04](https://github.com/user-attachments/assets/99df099b-bf57-4c37-99c1-9a62e098f7c7)
 
 What causes this issue in the first place????
 
-Maybe nex time this problem happens, we can use Ouster's visualisation UI. We can techically run this from an remote machine tha tis connected via switch and an IP has been assigned by the server DHCP4
+Maybe nex time this problem happens, we can use Ouster's visualisation UI. We can techically run this from an remote machine that is connected to the network switch and an IP has been assigned by the server DHCP4
