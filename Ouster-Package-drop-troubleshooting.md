@@ -241,7 +241,7 @@ average rate: 10.012
 
 Now, lest try to run all the sensors and see if the issue happens again
 
-All good again, Iam even maximising the remotee PC bandwith (~120 MB/s) by visualising the side lidars as well and the ouster points looks  stable, for now...
+All good again, I'm even maximising the remote PC bandwith (~120 MB/s) by visualising the side lidars as well and the ouster points looks  stable, for now...
 
 ![Screenshot from 2024-10-18 18-27-04](https://github.com/user-attachments/assets/99df099b-bf57-4c37-99c1-9a62e098f7c7)
 
