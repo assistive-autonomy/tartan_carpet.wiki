@@ -122,7 +122,7 @@ The ros2 driver is configured with the following parameters:
     point_type: xyzi
 ```
 
-Usually with these parameters the ouster packet size should be small, however with a "ros2 topic bw" on its topic, we see > 120 MB/s as if we are runnig the lidar to max resolution which is not the case:
+Usually these parameters should make the Ouster's packet size smaller, however with a `ros2 topic bw` on its topic, we see > 120 MB/s as if we are runnig the lidar at max resolution:
 
 ```shell
 root@core5:/opt/ros_ws# ros2 topic bw /sensor/lidar/top/points
@@ -150,7 +150,8 @@ Subscribed to [/sensor/lidar/top/points]
 
 ```
 
-And the frequency of the topics is at 30 hz! instead of 10
+The frequency of the topic is at 30 hz rather than 10 hz
+
 ```shell
 ^Croot@core5:/opt/ros_ws# ros2 topic hz /sensor/lidar/top/points
 average rate: 30.180
@@ -165,6 +166,6 @@ average rate: 30.153
         min: 0.004s max: 0.101s std dev: 0.03556s window: 152
 ```
 
-Stopping and running the ros2 driver gives the same result.
+Stopping and running the ros2 driver yields the same result.
 
-What if we do a power reset to the sensor??
+What id we turn off and turn on the sensor from the Dataspeed dashboard? ...
