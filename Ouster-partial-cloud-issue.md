@@ -1,5 +1,9 @@
-From time to time, Ouster lidar 
-Centos7 `ethtool` and `ifconfig` output for `enp129s0f1`
+# Ouster partial cloud issue
+
+This issue has appeared before and was techincally solved by migrating from the ros-ouster driver to the official Ouster ROS2 driver. Aditionaly  the sensor firmware was updated.
+
+
+Lets check Centos7 `ethtool` and `ifconfig` output for `enp129s0f1`
 
 ```shell
 [seb_adm@core5 ~]$ sudo ethtool enp129s0f1
@@ -240,7 +244,7 @@ average rate: 10.012
         min: 0.092s max: 0.105s std dev: 0.00168s window: 54
 ```
 
-Now, lest try to run all the sensors and see if the issue happens again
+Now, lest try to run all the sensors and see if the issue happens again ...
 
 All good again, I'm even maximising the remote PC bandwith (~120 MB/s) by visualising the side lidars as well and the ouster points looks  stable, for now...
 
