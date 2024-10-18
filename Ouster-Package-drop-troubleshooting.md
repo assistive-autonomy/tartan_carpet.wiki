@@ -1,3 +1,4 @@
+From time to time, Ouster lidar 
 Centos7 `ethtool` and `ifconfig` output for `enp129s0f1`
 
 ```shell
@@ -246,3 +247,5 @@ All good again, I'm even maximising the remote PC bandwith (~120 MB/s) by visual
 ![Screenshot from 2024-10-18 18-27-04](https://github.com/user-attachments/assets/99df099b-bf57-4c37-99c1-9a62e098f7c7)
 
 What causes this issue in the first place????
+
+Maybe nex time this problem happens, we can use Ouster's visualisation UI. We can techically run this from an remote machine tha tis connected via switch and an IP has been assigned by the server DHCP4
