@@ -46,3 +46,125 @@ And ouster UI also reports an `ETHERNET_LINK_BAD` warnning:
 ![Screenshot from 2024-10-18 17-33-17](https://github.com/user-attachments/assets/4826fc5d-1b92-408e-a947-ae04cb1b274e)
 
  
+The ros2 driver is configured with the following parameters:
+
+```yaml
+/**:
+  ros__parameters:
+    # sensor_hostname[required]: hostname or IP address of the sensor (IP4 or
+    # IP6).
+    sensor_hostname: '172.31.2.10'
+    # udp_dest[optional]: hostname or multicast group IP where the sensor will
+    # send UDP data packets.
+    udp_dest: '172.31.0.1'
+    # mtp_dest[optional]: hostname IP address for receiving data packets via
+    # multicast, by default it is INADDR_ANY, so packets will be received on
+    # first available network interface.
+    mtp_dest: ''
+    # mtp_main[optional]: if true, then configure and reinit the sensor,
+    # otherwise start client with active configuration of sensor
+    mtp_main: false
+    # lidar_mode[optional]: resolution and rate; possible values: { 512x10,
+    # 512x20, 1024x10, 1024x20, 2048x10, 4096x5 }. Leave empty to remain on
+    # current the lidar mode.
+    lidar_mode: '1024x10'
+    # timestamp_mode[optional]: method used to timestamp measurements; possible
+    # values:
+    # - TIME_FROM_INTERNAL_OSC
+    # - TIME_FROM_SYNC_PULSE_IN
+    # - TIME_FROM_PTP_1588
+    # - TIME_FROM_ROS_TIME: This option uses the time of reception of first
+    #                       packet of a LidarScan as the timestamp of the IMU,
+    #                       PointCloud2 and LaserScan messages.
+    timestamp_mode: 'TIME_FROM_ROS_TIME'
+    # ptp_utc_tai_offset[optional]: UTC/TAI offset in seconds to apply when
+    # TIME_FROM_PTP_1588 timestamp mode is used.
+    ptp_utc_tai_offset: -37.0
+    # udp_profile_lidar[optional]: lidar packet profile; possible values:
+    # - LEGACY: not recommended
+    # - RNG19_RFL8_SIG16_NIR16
+    # - RNG15_RFL8_NIR8
+    # - RNG19_RFL8_SIG16_NIR16_DUAL
+    # - FUSA_RNG15_RFL8_NIR8_DUAL
+    udp_profile_lidar: 'LEGACY'
+    # metadata[optional]: path to save metadata file to, if left empty a file
+    # with the sensor hostname or ip will be crearted in ~/.ros folder.
+    metadata: ''
+    # lidar_port[optional]: port value should be in the range [0, 65535]. If you
+    # use 0 as the port value then the first available port number will be
+    # assigned.
+    lidar_port: 0
+    # imu_port[optional]: port value should be in the range [0, 65535]. If you
+    # use 0 as the port value then the first available port number will be
+    # assigned.
+    imu_port: 0
+    # sensor_frame[optional]: name to use when referring to the sensor frame.
+    sensor_frame: lidar_ouster_top
+    # lidar_frame[optional]: name to use when referring to the lidar frame.
+    lidar_frame: lidar_ouster_sensor
+    # imu_frame[optional]: name to use when referring to the imu frame.
+    imu_frame: imu_ouster
+    # point_cloud_frame[optional]: which frame of reference to use when
+    # generating PointCloud2 or LaserScan messages, select between the values of
+    # lidar_frame and sensor_frame.
+    point_cloud_frame: lidar_ouster_top
+    # proc_mask[optional]: use any combination of the 4 flags IMG, PCL, IMU and
+    # SCAN to enable or disable their respective messages.
+    proc_mask: PCL
+    # scan_ring[optional]: use this parameter in conjunction with the SCAN flag
+    # to select which beam of the LidarScan to use when producing the LaserScan
+    # message. Choose a value the range [0, sensor_beams_count).
+    scan_ring: 0
+    # use_system_default_qos[optional]: if false, data are published with sensor
+    # data QoS. This is preferable for production but default QoS is needed for
+    # rosbag. See: https://github.com/ros2/rosbag2/issues/125
+    use_system_default_qos: true
+    point_type: xyzi
+```
+
+Usually with these parameters the ouster packet size should be small, however with a "ros2 topic bw" on its topic, we see > 120 MB/s as if we are runnig the lidar to max resolution which is not the case:
+
+```shell
+root@core5:/opt/ros_ws# ros2 topic bw /sensor/lidar/top/points
+Subscribed to [/sensor/lidar/top/points]
+147.58 MB/s from 33 messages
+        Message size mean: 4.19 MB min: 4.19 MB max: 4.19 MB
+136.37 MB/s from 63 messages
+        Message size mean: 4.19 MB min: 4.19 MB max: 4.19 MB
+127.07 MB/s from 89 messages
+        Message size mean: 4.19 MB min: 4.19 MB max: 4.19 MB
+115.42 MB/s from 100 messages
+        Message size mean: 4.19 MB min: 4.19 MB max: 4.19 MB
+118.12 MB/s from 100 messages
+        Message size mean: 4.19 MB min: 4.19 MB max: 4.19 MB
+115.53 MB/s from 100 messages
+        Message size mean: 4.19 MB min: 4.19 MB max: 4.19 MB
+118.99 MB/s from 100 messages
+        Message size mean: 4.19 MB min: 4.19 MB max: 4.19 MB
+129.72 MB/s from 100 messages
+        Message size mean: 4.19 MB min: 4.19 MB max: 4.19 MB
+133.35 MB/s from 100 messages
+        Message size mean: 4.19 MB min: 4.19 MB max: 4.19 MB
+123.17 MB/s from 100 messages
+        Message size mean: 4.19 MB min: 4.19 MB max: 4.19 MB
+
+```
+
+And the frequency of the topics is at 30 hz! instead of 10
+```shell
+^Croot@core5:/opt/ros_ws# ros2 topic hz /sensor/lidar/top/points
+average rate: 30.180
+        min: 0.004s max: 0.099s std dev: 0.03524s window: 31
+average rate: 31.078
+        min: 0.004s max: 0.099s std dev: 0.03469s window: 63
+average rate: 30.709
+        min: 0.004s max: 0.100s std dev: 0.03475s window: 93
+average rate: 30.215
+        min: 0.004s max: 0.101s std dev: 0.03562s window: 122
+average rate: 30.153
+        min: 0.004s max: 0.101s std dev: 0.03556s window: 152
+```
+
+Stopping and running the ros2 driver gives the same result.
+
+What if we do a power reset to the sensor??
