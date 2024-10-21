@@ -150,6 +150,33 @@ Based on this we will define the following rules:
 ```bash
 SUBSYSTEM=="tty", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="5740", ATTRS{product}=="Lord Inertial Sensor", ATTRS{serial}=="0000__6254.75215", SYMLINK+="imu-front", MODE="0666"
 ```
+The udev rules also contained another 20 IMUS configuration, based on this I was able to know which usb credentials belong to the boot imu
+
+```shell
+Bus 003 Device 018: ID 0483:5740 STMicroelectronics Virtual COM Por
+
+# with udevadm info --query=all --name=/dev/ttyACM0
+
+S: serial/by-path/pci-0000:00:14.0-usb-0:2:1.0
+E: DEVPATH=/devices/pci0000:00/0000:00:14.0/usb3/3-2/3-2:1.0/tty/ttyACM0
+E: DEVNAME=/dev/ttyACM0
+E: MAJOR=166
+E: MINOR=0
+E: SUBSYSTEM=tty
+E: USEC_INITIALIZED=5139236294
+E: ID_BUS=usb
+E: ID_MODEL=Lord_Inertial_Sensor
+E: ID_MODEL_ENC=Lord\x20Inertial\x20Sensor
+E: ID_MODEL_ID=5740
+E: ID_SERIAL=Lord_Microstrain_Lord_Inertial_Sensor_0000__6254.75204
+E: ID_SERIAL_SHORT=0000__6254.75204
+E: ID_VENDOR=Lord_Microstrain
+E: ID_VENDOR_ENC=Lord\x20Microstrain
+E: ID_VENDOR_ID=0483
+E: ID_REVISION=0200
+
+```
+
 
 Then appy udev changes
 ```shell
