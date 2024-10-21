@@ -288,4 +288,5 @@ tuned.service                                             loaded active     runn
 udisks2.service                                           loaded active     running      Disk Manager
 ```
 
-
+ #  GPSD, PTP4 and Chrony
+ TODO
