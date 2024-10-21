@@ -143,7 +143,9 @@ Five left a bunch of udev rules files in `/etc/udev/rules.d`
 
 It easy to identiy that custom rules as the system do not use `90-` perfix`
 
-Based on these we can configure the imu (front) with:
+Based on this we will define the following rules:
+
+`90-imu.rules`
 
 ```bash
 SUBSYSTEM=="tty", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="5740", ATTRS{product}=="Lord Inertial Sensor", ATTRS{serial}=="0000__6254.75215", SYMLINK+="imu-front", MODE="0666"
