@@ -123,3 +123,30 @@ Changes are applied with `sudo netplan apply`.
 
 This ubuntu netlplan tutorial suggests using `renderer: networkd` however, this casues issues on the configuration and it was omitted. This will cause the `NetworkManager` to use it
 
+
+
+## USB devices
+
+The vehicle interact with IMU, cameras, datspped dbw and pico temp sensors via usb.
+
+Five left a bunch of udev rules files in `/etc/udev/rules.d`
+
+```shell
+40-pgr.rules
+70-snap.snapd.rules
+90-camera-trigger.rules
+90-dataspeed.rules
+90-imu.rules
+90-pico.rules
+90-transportssd.rules
+```
+
+It easy to identiy that custom rules as the system do not use `90-` perfix`
+
+Based on these we can configure the imu (front) with:
+
+```bash
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="5740", ATTRS{product}=="Lord Inertial Sensor", ATTRS{serial}=="0000__6254.75215", SYMLINK+="imu-front", MODE="0666"
+```
+
+
