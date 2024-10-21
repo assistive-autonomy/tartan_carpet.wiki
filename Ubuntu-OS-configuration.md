@@ -192,7 +192,21 @@ sudo udevadm control --reload-rules && sudo udevadm trigger
 I configure the `av_imu` to run with `/dev/imu-front` and`/dev/imu-boot`
 
 ```shell
-root@lxo:/opt/ros_ws# ros2 launch av_imu_launch av_imu.launch.xml                                                                                                                                                                                        19:16:50 [11/11]
+# imu-front
+[microstrain_inertial_driver_node-1] [INFO] [1729534928.142733041] [sensor.imu.microstrain_inertial_driver_node]: Running microstrain_inertial_driver version: unknown                                                                                                   
+[microstrain_inertial_driver_node-1] [INFO] [1729534928.142803093] [sensor.imu.microstrain_inertial_driver_node]: Using MIP SDK version: v0.0.0                                                                                                                          
+[microstrain_inertial_driver_node-1] [WARN] [1729534928.142817976] [sensor.imu.microstrain_inertial_driver_node]: No relative position configured. We will not publish relative odometry or transforms.                                                                  
+[microstrain_inertial_driver_node-1] [WARN] [1729534928.142826459] [sensor.imu.microstrain_inertial_driver_node]:   Please configure relative position to publish relative position data                                                                                 
+[microstrain_inertial_driver_node-1] [INFO] [1729534928.142934057] [sensor.imu.microstrain_inertial_driver_node]: Attempting to open serial port </dev/imu-front> at <230400>                                                                                            
+[microstrain_inertial_driver_node-1] [INFO] [1729534928.143166763] [sensor.imu.microstrain_inertial_driver_node]: Setting device to idle in order to configure                                                                                                           
+[microstrain_inertial_driver_node-1] [INFO] [1729534928.162207310] [sensor.imu.microstrain_inertial_driver_node]: Main Connection Info:                                                                                                                                  
+[microstrain_inertial_driver_node-1]     #######################                                                                                                                                                                                                         
+[microstrain_inertial_driver_node-1]     Model Name:       3DM-GX5-15
+[microstrain_inertial_driver_node-1]     Serial Number:    6254.75215
+[microstrain_inertial_driver_node-1]     Firmware Version: 1.1.58
+[microstrain_inertial_driver_node-1]     #######################
+
+# imu-boot
 [INFO] [launch]: All log files can be found below /root/.ros/log/2024-10-21-19-16-50-026715-lxo-230                                                                                                                                                                      
 [INFO] [launch]: Default logging verbosity is set to INFO                                                                                                                                                                                                                
 [INFO] [microstrain_inertial_driver_node-1]: process started with pid [231]                                                                                                                                                                                              
