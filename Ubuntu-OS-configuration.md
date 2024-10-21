@@ -176,7 +176,11 @@ E: ID_VENDOR_ID=0483
 E: ID_REVISION=0200
 
 ```
+we add to `90-imu.rules`:
 
+```bash
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="5740", ATTRS{product}=="Lord Inertial Sensor", ATTRS{serial}=="0000__6254.75204", SYMLINK+="imu-boot", MODE="0666"
+```
 
 Then appy udev changes
 ```shell
