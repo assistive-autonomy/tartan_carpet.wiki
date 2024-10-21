@@ -149,4 +149,10 @@ Based on these we can configure the imu (front) with:
 SUBSYSTEM=="tty", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="5740", ATTRS{product}=="Lord Inertial Sensor", ATTRS{serial}=="0000__6254.75215", SYMLINK+="imu-front", MODE="0666"
 ```
 
+Then appy udev changes
+```shell
+sudo udevadm control --reload-rules && sudo udevadm trigger
+
+```
+
 
