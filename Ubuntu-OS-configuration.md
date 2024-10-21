@@ -187,8 +187,9 @@ SUBSYSTEM=="tty", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="5740", ATTRS{produ
 Then appy udev changes
 ```shell
 sudo udevadm control --reload-rules && sudo udevadm trigger
+```
 
-I configure the `av_imu` to run with `/dev/imu-boot`
+I configure the `av_imu` to run with `/dev/imu-front` and`/dev/imu-boot`
 
 ```shell
 root@lxo:/opt/ros_ws# ros2 launch av_imu_launch av_imu.launch.xml                                                                                                                                                                                        19:16:50 [11/11]
