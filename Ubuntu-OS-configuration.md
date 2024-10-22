@@ -224,14 +224,12 @@ I configure the `av_imu` to run with `/dev/imu-front` and`/dev/imu-boot`
 [microstrain_inertial_driver_node-1]     #######################
 ```
 
-```
-
 # PPS & NMEA
 
 CentOs pps functionality test
 
 ```shell
-#$ sudo ppstest /dev/pps1
+# $ sudo ppstest /dev/pps1
 trying PPS source "/dev/pps1"
 found PPS source "/dev/pps1"
 ok, found 1 source(s), now start fetching data...
