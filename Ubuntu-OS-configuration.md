@@ -226,4 +226,38 @@ I configure the `av_imu` to run with `/dev/imu-front` and`/dev/imu-boot`
 
 ```
 
+# PPS & NMEA
 
+CentOs pps functionality test
+
+```shell
+#$ sudo ppstest /dev/pps1
+trying PPS source "/dev/pps1"
+found PPS source "/dev/pps1"
+ok, found 1 source(s), now start fetching data...
+source 0 - assert 1729601119.610080661, sequence: 2060 - clear  1729601118.710078807, sequence: 2059
+source 0 - assert 1729601119.610080661, sequence: 2060 - clear  1729601119.710081672, sequence: 2060
+source 0 - assert 1729601120.610078540, sequence: 2061 - clear  1729601119.710081672, sequence: 2060
+source 0 - assert 1729601120.610078540, sequence: 2061 - clear  1729601120.710075499, sequence: 2061
+source 0 - assert 1729601121.610079487, sequence: 2062 - clear  1729601120.710075499, sequence: 2061
+source 0 - assert 1729601121.610079487, sequence: 2062 - clear  1729601121.710076211, sequence: 206
+
+# $ udevadm info --query=all --name=/dev/pps1
+P: /devices/virtual/pps/pps1
+N: pps1
+E: DEVNAME=/dev/pps1
+E: DEVPATH=/devices/virtual/pps/pps1
+E: MAJOR=243
+E: MINOR=1
+E: SUBSYSTEM=pps
+
+# $ dmesg | grep pps
+[    1.640520] pps_core: LinuxPPS API ver. 1 registered
+[    1.640521] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[   93.708604] pps pps0: new PPS source ptp0
+[   94.949775] pps_ldisc: PPS line discipline registered
+[   94.950266] pps pps1: new PPS source serial0
+[   94.950283] pps pps1: source "/dev/ttyS0" added
+[   97.877274] pps pps2: new PPS source ptp1
+[   98.411751] pps pps2: new PPS source ptp1
+```
