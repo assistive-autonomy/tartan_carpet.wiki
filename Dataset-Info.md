@@ -69,7 +69,7 @@ Where `bucket-policy.json` was:
     "Action": ["s3:GetObject"],
     "Resource": [
       "arn:aws:s3::eidfXX1:bucketa/*"
-      # EIDF had an error setting and `f` at the begining
+      # EIDF had an error setting and `f` at the beginning: f"arn:aws:s3::eidfXX1:somebucket/*"
     ]
    }
  ]
