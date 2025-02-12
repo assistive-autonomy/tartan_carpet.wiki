@@ -15,8 +15,15 @@ I followed this [tutorial](https://docs.eidf.ac.uk/services/s3/tutorial/) to set
 ```python
 import boto3
 
+# Weird errro happen if this cfg is not passed to boto3
+from botocore.config import Config
+config = Config(
+    request_checksum_calculation="when_required",
+    response_checksum_validation="when_required",
+)
+
 # I guess boto3 knows the location of the credentials 
-s3 = boto3.resource('s3')
+s3 = boto3.resource('s3', config=config)
 
 bucket_name = 'bucket'
 file = '/some_path/random/random.pcd`
@@ -26,7 +33,45 @@ bucket.upload_file(file, label_key)
 
 ```
 
-Because this data need to get accessed by SegmentsAI web tool, we had to find a way to expose it
+Then I confirm the upload by listing the asset and watch terminal prints
 
-As stated in the tutorial 
+```python
+for obj in bucket.objects.all():
+    print(f'{obj.key}')
+
+```
+
+
+Because this data need to get accessed by SegmentsAI web tool, I went ahead and followed EIDF Acccess polcies expalantion and use the one that "gives public read acccess to bucket":
+
+```bash
+aws s3pi put-bucket-policy --bucket bucketa --policy "$(cat bucket-policy.json)"
+```
+Where `bucket-policy.json` was:
+
+```json
+{
+ "Version": "2012-10-17",
+ "Statement": [
+  {
+    "Effect": "Allow",
+    "Principal": "*",
+    "Action": ["s3:ListBucket"],
+    "Resource": [
+      f"arn:aws:s3::eidfXX1:somebucket"
+    ]
+  },
+  {
+    "Effect": "Allow",
+    "Principal": "*",
+    "Action": ["s3:GetObject"],
+    "Resource": [
+      f"arn:aws:s3::eidfXX1:somebucket/*"
+    ]
+   }
+ ]
+}
+```
+
+
 
