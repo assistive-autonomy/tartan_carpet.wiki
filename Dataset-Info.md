@@ -5,7 +5,7 @@ TODO
 
 # EIDF
 
-## How I (Hector Cruz) configured S3
+## How I (Hector Cruz) configured S3 Notes
 
 
 To be able to use S3 via EIDF, I had to follow these [guidelines](https://docs.eidf.ac.uk/services/s3/) from EIDF documentation. Once finished, I end up with credentials saved in `~/.aws/credentials`. As this was a test, I created an account named `dataset_assets` with 5 TB and unlimited bucket creation. The assumption was no bucket data limit was required (I think)
@@ -78,5 +78,29 @@ Where `bucket-policy.json` was:
 
 `eidfxx1` was changed with our current EIDF project name - hidden in this explanation for security purposes
 
+
+I then used previously extracted rosbag data, uploaded it to the EIDF s3 and created a Segment AI 3D sample.
+
+There were no issues with uploading and creating, but the Segments web tool didn't seem to like it. The images had a constant loading sign.
+
+Looking at the API documentation of Segment, they did [mention](https://sdkdocs.segments.ai/en/latest/client.html#create-a-sample) checking S3 bucket CORS settings before uploading(???)
+
+After looking at their crazy documentation, I just thought that all it needed was to add this setting `“AllowedOrigins":"*"`. Anyways, I took a sample from the documentation and applied it with `boto3`
+
+```python3
+import boto3
+from botocore.exceptions import ClientError
+
+
+bucket_name='bucketa'
+
+# Retrieve the CORS configuration
+s3 = boto3.client('s3')
+try:
+    response = s3.get_bucket_cors(Bucket=bucket_name)
+    print(response)
+except ClientError as e:
+    print (e.response)
+```
 
 
