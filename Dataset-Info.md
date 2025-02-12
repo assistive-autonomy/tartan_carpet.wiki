@@ -8,14 +8,14 @@ TODO
 ## How I (Hector Cruz) configured S3
 
 
-To be able to use S3 via EIDF, I had to follow these [guidelines](https://docs.eidf.ac.uk/services/s3/) from EIDF documentation. Once finished, I end up with credentials saved in `~/.aws/credentials`. As this was a test, I created an account named `dataset_asssets` with 5 TB and unlimited bucket creation. The assumtion was no bucket data limit was required (I think)
+To be able to use S3 via EIDF, I had to follow these [guidelines](https://docs.eidf.ac.uk/services/s3/) from EIDF documentation. Once finished, I end up with credentials saved in `~/.aws/credentials`. As this was a test, I created an account named `dataset_assets` with 5 TB and unlimited bucket creation. The assumption was no bucket data limit was required (I think)
 
-I followed this [tutorial](https://docs.eidf.ac.uk/services/s3/tutorial/) to set up an S3 bucket via aws CLI and upload an boject using python aws library `boto3`. I created a bucket named `bucketa` and did a test upload based on the following script
+I followed this [tutorial](https://docs.eidf.ac.uk/services/s3/tutorial/) to set up an S3 bucket via aws CLI and upload an object using the python aws library `boto3`. I created a bucket named `bucketa` and did a test upload based on the following script.
 
 ```python
 import boto3
 
-# Weird errro happen if this cfg is not passed to boto3
+# A weird error happens if this configuration is not passed to boto3
 from botocore.config import Config
 config = Config(
     request_checksum_calculation="when_required",
@@ -33,7 +33,7 @@ bucket.upload_file(file, label_key)
 
 ```
 
-Then I confirm the upload by listing the asset and watch terminal prints
+Then, I confirm the upload by listing the asset and watching the terminal prints.
 
 ```python
 for obj in bucket.objects.all():
@@ -42,11 +42,13 @@ for obj in bucket.objects.all():
 ```
 
 
-Because this data need to get accessed by SegmentsAI web tool, I went ahead and followed EIDF Acccess polcies expalantion and use the one that "gives public read acccess to bucket":
+Because this data needs to be accessed by the SegmentsAI web tool, I went ahead and followed the EIDF access policies explanation and used the one that "gives public read access to bucket":
 
 ```bash
 aws s3pi put-bucket-policy --bucket bucketa --policy "$(cat bucket-policy.json)"
+# Note: EIDF tutorial missed the 's3api' command
 ```
+
 Where `bucket-policy.json` was:
 
 ```json
@@ -58,7 +60,7 @@ Where `bucket-policy.json` was:
     "Principal": "*",
     "Action": ["s3:ListBucket"],
     "Resource": [
-      f"arn:aws:s3::eidfXX1:somebucket"
+      "arn:aws:s3::eidfXX1:bucketa"
     ]
   },
   {
@@ -66,12 +68,13 @@ Where `bucket-policy.json` was:
     "Principal": "*",
     "Action": ["s3:GetObject"],
     "Resource": [
-      f"arn:aws:s3::eidfXX1:somebucket/*"
+      f"arn:aws:s3::eidfXX1:bucketa/*"
     ]
    }
  ]
 }
 ```
 
+`eidfxx1` was changed with our current EIDF project name - hidden in this explanation for security purposes
 
 
