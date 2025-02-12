@@ -68,7 +68,8 @@ Where `bucket-policy.json` was:
     "Principal": "*",
     "Action": ["s3:GetObject"],
     "Resource": [
-      f"arn:aws:s3::eidfXX1:bucketa/*"
+      "arn:aws:s3::eidfXX1:bucketa/*"
+      # EIDF had an error setting and `f` at the begining
     ]
    }
  ]
@@ -76,5 +77,6 @@ Where `bucket-policy.json` was:
 ```
 
 `eidfxx1` was changed with our current EIDF project name - hidden in this explanation for security purposes
+
 
 
