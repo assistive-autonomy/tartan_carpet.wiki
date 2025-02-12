@@ -103,4 +103,38 @@ except ClientError as e:
     print (e.response)
 ```
 
+The return mentioned no CORS settings were even set. I set what I think It made sense :)
+
+```python
+cors_configuration = {
+    'CORSRules': [{
+        'AllowedHeaders': ['*'],
+        'AllowedMethods': ['GET', 'PUT'],
+        'AllowedOrigins': ['*'],
+        'ExposeHeaders': [],
+        'MaxAgeSeconds': 3000
+    }]
+}
+
+# Set the CORS configuration
+s3.put_bucket_cors(Bucket=bucket_name,
+                   CORSConfiguration=cors_configuration)
+
+try:
+    response = s3.get_bucket_cors(Bucket=bucket_name)
+    print(response)
+except ClientError as e:
+    print (e.response)
+        # return []
+```
+
+After this, the SegmentsAI web tool was happy, and all the data was loaded correctly!
+
+Then Alex was too curious about our URLS and he decided to do a cyber security investigation and realised that if someone had the link, or even worse, the project and bucket name. They could list all of our assets from the web browser...
+
+Now, I have to find WTF with this ...
+
+I think the culprit is the IAM policy I set with `aws s3api`, let's see
+
+
 
