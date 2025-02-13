@@ -5,7 +5,7 @@ TODO
 
 # EIDF
 
-## How I (Hector Cruz) configured S3 Notes
+## How I (Hector) configured S3 Notes
 
 
 To be able to use S3 via EIDF, I had to follow these [guidelines](https://docs.eidf.ac.uk/services/s3/) from EIDF documentation. Once finished, I end up with credentials saved in `~/.aws/credentials`. As this was a test, I created an account named `dataset_assets` with 5 TB and unlimited bucket creation. The assumption was no bucket data limit was required (I think)
