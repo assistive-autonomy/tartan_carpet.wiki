@@ -42,7 +42,7 @@ for obj in bucket.objects.all():
 ```
 
 
-Because this data needs to be accessed by the SegmentsAI web tool, I went ahead and followed the EIDF access policies explanation and used the one that "gives public read access to bucket" you will get this error when trying to download the file otherwise:
+Because this data needs to be accessed by the SegmentsAI web tool, I went ahead and followed the EIDF access policies explanation and used the one that "gives public read access to bucket" You will get this error when trying to download the file; otherwise:
 
 ```bash
 wget https://s3.eidf.ac.uk/eidf.................
@@ -87,10 +87,10 @@ Where `bucket-policy.json` was:
 }
 ```
 
-`eidfxx1` was changed with our current EIDF project name - hidden in this explanation for security purposes
+`eidfxx1` was changed with our current EIDF project name - hidden in this explanation for security purposes.
 
 
-I then used previously extracted rosbag data, uploaded it to the EIDF s3 and created a Segment AI 3D sample.
+I then used previously extracted rosbag's data, uploaded it to the EIDF s3 and created a Segment AI 3D sample.
 
 Uploading and creating were without issues, but the Segments web tool didn't seem to like them. The images displayed a constant loading sign.
 
@@ -153,7 +153,28 @@ Now, I have to find out what is wrong with this.
 
 I think the culprit is the IAM policy I set with `aws s3api` previously; let's see
 
+After doing some trial-and-error, I found that this policy setting prevents non-authorised users from listing the bucket assets/files:
 
+```python
+
+bucket_policy = {
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Principal": "*",
+            "Action": [
+                "s3:GetObject"
+            ],
+            "Resource": [
+                "arn:aws:s3::EIDFxyz:bucketa/*"
+            ]
+        }
+    ]
+}
+```
+
+For future reference, the difference between this policy and the previous one is that I removed the first `"Statement"` where we allowed everyone (`"Principal": "*"`) to list our objects (`"Action": ["s3:GetObject"]`). 
 
 
 
