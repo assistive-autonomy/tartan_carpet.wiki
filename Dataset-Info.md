@@ -81,11 +81,11 @@ Where `bucket-policy.json` was:
 
 I then used previously extracted rosbag data, uploaded it to the EIDF s3 and created a Segment AI 3D sample.
 
-There were no issues with uploading and creating, but the Segments web tool didn't seem to like it. The images had a constant loading sign.
+Uploading and creating were without issues, but the Segments web tool didn't seem to like them. The images displayed a constant loading sign.
 
-Looking at the API documentation of Segment, they did [mention](https://sdkdocs.segments.ai/en/latest/client.html#create-a-sample) checking S3 bucket CORS settings before uploading(???)
+According to Segment's API documentation, they did [mention](https://sdkdocs.segments.ai/en/latest/client.html#create-a-sample) checking S3 bucket CORS settings before uploading(???)
 
-After looking at their crazy documentation, I just thought that all it needed was to add this setting `“AllowedOrigins":"*"`. Anyways, I took a sample from the documentation and applied it with `boto3`
+After looking at their crazy documentation, I just thought it needed to add this setting `“AllowedOrigins":"*"`. Anyway, I took a sample from the documentation and applied it with `boto3`:
 
 ```python3
 import boto3
@@ -103,7 +103,7 @@ except ClientError as e:
     print (e.response)
 ```
 
-The return mentioned no CORS settings were even set. I set what I think It made sense :)
+The return mentioned no CORS settings were even set. So, I defined what I think made sense :)
 
 ```python
 cors_configuration = {
@@ -130,11 +130,14 @@ except ClientError as e:
 
 After this, the SegmentsAI web tool was happy, and all the data was loaded correctly!
 
-Then Alex was too curious about our URLS and he decided to do a cyber security investigation and realised that if someone had the link, or even worse, the project and bucket name. They could list all of our assets from the web browser...
+Then Alex became curious about our URLs. He decided to do a cyber security investigation and realised that if someone had the link, or even worse, the project and bucket name. They could list all of our assets from the web browser...
 
-Now, I have to find WTF with this ...
+Now, I have to find out what is wrong with this.
 
-I think the culprit is the IAM policy I set with `aws s3api`, let's see
+I think the culprit is the IAM policy I set with `aws s3api` previously; let's see
+
+
+
 
 
 
