@@ -45,8 +45,8 @@ for obj in bucket.objects.all():
 Because this data needs to be accessed by the SegmentsAI web tool, I went ahead and followed the EIDF access policies explanation and used the one that "gives public read access to bucket" you will get this error when trying to download the file otherwise:
 
 ```bash
-wget https://s3.eidf.ac.uk/eidf150%3Atest-bucket/2024_12_03-12_10_14_haymarket_grassmarket_galileo_only_30/lidar/top/1733228370-458528768.pcd
---2025-02-13 12:03:24--  https://s3.eidf.ac.uk/eidf150%3Atest-bucket/2024_12_03-12_10_14_haymarket_grassmarket_galileo_only_30/lidar/top/1733228370-458528768.pcd
+wget https://s3.eidf.ac.uk/eidf.................
+--2025-02-13 12:03:24--  https://s3.eidf.ac.uk/..........
 Resolving s3.eidf.ac.uk (s3.eidf.ac.uk)... 129.215.62.132, 129.215.62.130
 Connecting to s3.eidf.ac.uk (s3.eidf.ac.uk)|129.215.62.132|:443... connected.
 HTTP request sent, awaiting response... 403 Forbidden
