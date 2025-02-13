@@ -96,7 +96,7 @@ Uploading and creating were without issues, but the Segments web tool didn't see
 
 According to Segment's API documentation, they did [mention](https://sdkdocs.segments.ai/en/latest/client.html#create-a-sample) checking S3 bucket CORS settings before uploading(???)
 
-After looking at their crazy documentation, I just thought it needed to add this setting `“AllowedOrigins":"*"`. Anyway, I took a sample from the documentation and applied it with `boto3`:
+After looking at the crazy documentation about CORS, the only parameter that seemed logical to set was `“AllowedOrigins":"*"`. Anyway, I took a configuration sample from the documentation and applied it with `boto3`. But first, I wanted to makes sure where were the current CORS settings on the bucket
 
 ```python3
 import boto3
@@ -114,13 +114,13 @@ except ClientError as e:
     print (e.response)
 ```
 
-The return mentioned no CORS settings were even set 😢 
+To my surprise, the return said that no CORS settings were even set 😢 
 
 ```bash
 {'Error': {'Code': 'NoSuchCORSConfiguration', 'Message': None, 'BucketName': 'dataseta'}, 'ResponseMetadata': {'RequestId': 'tx00000b1a958d6836c34ed-0067addb40-12847787-default', 'HostId': '', 'HTTPStatusCode': 404, 'HTTPHeaders': {'content-length': '259', 'x-amz-request-id': 'tx00000b1a958d6836c34ed-0067addb40-12847787-default', 'accept-ranges': 'bytes', 'content-type': 'application/xml', 'date': 'Thu, 13 Feb 2025 11:45:04 GMT'}, 'RetryAttempts': 0}}
 ```
 
-So, I defined what I think made sense :)
+So, I defined what I thought it made sense :)
 
 ```python
 cors_configuration = {
