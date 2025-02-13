@@ -103,7 +103,13 @@ except ClientError as e:
     print (e.response)
 ```
 
-The return mentioned no CORS settings were even set. So, I defined what I think made sense :)
+The return mentioned no CORS settings were even set 😢 
+
+```bash
+{'Error': {'Code': 'NoSuchCORSConfiguration', 'Message': None, 'BucketName': 'dataseta'}, 'ResponseMetadata': {'RequestId': 'tx00000b1a958d6836c34ed-0067addb40-12847787-default', 'HostId': '', 'HTTPStatusCode': 404, 'HTTPHeaders': {'content-length': '259', 'x-amz-request-id': 'tx00000b1a958d6836c34ed-0067addb40-12847787-default', 'accept-ranges': 'bytes', 'content-type': 'application/xml', 'date': 'Thu, 13 Feb 2025 11:45:04 GMT'}, 'RetryAttempts': 0}}
+```
+
+So, I defined what I think made sense :)
 
 ```python
 cors_configuration = {
