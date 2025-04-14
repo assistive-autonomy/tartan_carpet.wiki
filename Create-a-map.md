@@ -7,7 +7,7 @@ Create a `workspace` directory and download the following repositories:
 2. `git clone https://github.com/ipab-rad/av_tools.git`
 3. `git clone -b offline-test https://github.com/ipab-rad/av_car_description.git`
 
-Each repository contains `dev.sh` and `runtime.sh` scripts for launching Docker containers with all the required code and dependencies, in development and runtime modes respectively. On first run, the Docker container will be built automatically.
+Each repository contains `dev.sh` and `runtime.sh` scripts for launching Docker containers with all the required code and dependencies, in development and runtime modes, respectively. On first run, the Docker container will be built automatically.
 
 We use Cyclone DDS for our ROS RMW implementation. Create a `cyclone_dds.xml` file in your home directory (`~/`) with the following content:
 
@@ -21,6 +21,14 @@ We use Cyclone DDS for our ROS RMW implementation. Create a `cyclone_dds.xml` fi
     </Domain>
 </CycloneDDS>
 ```
+
+And increase the minimum receive buffer
+
+```
+sudo sysctl -w net.core.rmem_max=2147483647
+```
+
+
 
 You will need four terminals to run the full mapping pipeline.
 
@@ -38,6 +46,8 @@ cd ~/workspace/av_car_description
 # [robot_state_publisher-1] [INFO] ... got segment camera_fsp_l_optical
 # [robot_state_publisher-1] [INFO] ... got segment camera_fsp_l_sensor
 ```
+
+
 
 ### Terminal 2: Play the Rosbag
 
