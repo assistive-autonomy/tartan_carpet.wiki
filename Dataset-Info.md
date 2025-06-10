@@ -174,8 +174,13 @@ bucket_policy = {
 }
 ```
 
+
+
 For future reference, the difference between this policy and the previous one is that I removed the first `"Statement"` where we allowed everyone (`"Principal": "*"`) to list all objects in our bucket (`"Action": ["s3:ListBucket"]`). 
 
-
+Another way to set up the policy with aws CLI
+```bash
+aws put-bucket-policy --bucket <bucketname> --policy "$(cat bucket-policy.json)"
+```
 
 
