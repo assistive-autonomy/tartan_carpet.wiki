@@ -1,0 +1,1 @@
+This page describes different ways to run a simulation with Autoware
