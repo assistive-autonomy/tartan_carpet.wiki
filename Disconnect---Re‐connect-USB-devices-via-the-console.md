@@ -19,7 +19,7 @@
 * and check `pwd -P`
 *  You should get the full path which will be needed to re-enable the usb. e.g.:
 ```
-/sys/devices/pci0000:00/0000:00:02.0/0000:07:00.0/0000:08:08.0/0000:09:00.0/0000:0a:09.0/0000:0e:00.0/usb20/20-4/usb20-port4
+/sys/devices/pci0000:00/0000:00:02.0/0000:07:00.0/0000:08:08.0/0000:09:00.0/0000:0a:09.0/0000:0e:00.0/usb20/20-0:1.0/usb20-port4
 ```
 ### To disable:
 ```
@@ -27,7 +27,7 @@ echo 1 > /sys/bus/usb/devices/20-4/port/disable
 ```
 ### To enable:
 ```
-echo 0 > '/sys/devices/pci0000:00/0000:00:02.0/0000:07:00.0/0000:08:08.0/0000:09:00.0/0000:0a:09.0/0000:0e:00.0/usb20/20-4/usb20-port4/disable'
+echo 0 > '/sys/devices/pci0000:00/0000:00:02.0/0000:07:00.0/0000:08:08.0/0000:09:00.0/0000:0a:09.0/0000:0e:00.0/usb20/20-0:1.0/usb20-port4/disable'
 ```
 ### Notes:
 When disabling the usb3 camera, ros driver node failed as camera was disconnected. However, when re-running the ros driver before re-enabling usb3, camera still connected but not as super-speed (i.e. USB2 not USB3).
