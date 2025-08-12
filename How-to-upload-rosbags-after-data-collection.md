@@ -6,19 +6,20 @@
 ## Requirements
 - Ensure the vehicle's server has SSH access to your user in the EIDF-VM.
 
-  Copy the contents of `~/.ssh/id_ed25519.pub` to your EIDF account via the portal
-  - Follow the "Adding the new SSH Key to your account via the Portal" section in the EIDF's [documentation](https://docs.eidf.ac.uk/access/ssh/)
+  - Copy the contents of `~/.ssh/id_ed25519.pub` to your EIDF account via the portal
+    - Follow the "Adding the new SSH Key to your account via the Portal" section in the EIDF's [documentation](https://docs.eidf.ac.uk/access/ssh/)
+  - Define an SSH alias in `~/.ssh/config` to access the EIDF-VM if you haven't 
   The `lxo` machine has its SSH config file in `~/.ssh/config`, ensure `User` points to your username
   in both `eidf-gateway` and `eidf-vm`:
   ```bash
   Host eidf-gateway
     HostName eidf-gateway.epcc.ed.ac.uk
-    User alex
+    User <your_eidf_username>
     IdentityFile ~/.ssh/id_ed25519
   
   Host eidf-vm
     HostName 10.24.7.130
-    User alex
+    User <your_eidf_username>
     IdentityFile ~/.ssh/id_ed25519
     ProxyJump eidf-gateway
   ```
