@@ -93,13 +93,21 @@ It is recommended to monitor the process periodically to catch any non-recoverab
 ## Troubleshooting
 
 - I've killed (Ctr + c) `upload_rosbags` while uploading
-  Delete the `compressed` directory inside each rosbag recording in `/mnt/sata_ssd_raid/edinburgh`
+  Delete the `compressed_rosbags` directory inside each rosbag recording (if any) in `/mnt/sata_ssd_raid/edinburgh`
 
   A. Open the most recent `<timestamp>_rosbag_upload.log` file (or search through the terminal logs history) and verify which recordings have been successfully uploaded to the EIDf. Find the recording that was interrupted and delete the partly uploaded directory inside eidf-vm
   For example, you have two recordings inside `/mnt/sata_ssd_raid/edinburgh`:
    ```bash
-    2026_recording_a
-    2026_recording_b
+    recording_A
+     ├── recording_A_0.mcap
+     ├── recording_A_1.mcap
+     └── recording_A_2.mcap
+
+    2026_recording_B
+     ├── recording_B_0.mcap
+     ├── recording_B_1.mcap
+     ├── recording_B_2.mcap
+     └── recording_B_3.mcap
    ```
   Then you killed the upload while 2026_recording_b was being uploaded. This means you wills
 l have something
