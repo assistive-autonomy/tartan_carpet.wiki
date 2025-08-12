@@ -54,3 +54,7 @@ On average, uploading data takes around one hour per terabyte. After the upload 
 After the dataset is created, the terminal will display a summary showing how many rosbag splits were successfully exported to Segments.ai.
 
 It is recommended to monitor the process periodically to catch any non-recoverable errors early.
+
+## Troubleshooting
+
+TODO
