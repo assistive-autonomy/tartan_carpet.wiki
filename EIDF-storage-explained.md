@@ -1,8 +1,6 @@
-The 100TB SSD is mounted in `/mnt/vdb` inside the EIDF virtual machine and contains the following directories
+The 100 TB SSD is mounted at `/mnt/vdb` inside the EIDF virtual machine and contains the following directories:
 
 ```bash
-
-
 $ ls -lah /mnt/vdb
 total 56K
 drwxrwsr-t  9 root    admin 4.0K Aug 12 14:52 .
@@ -15,8 +13,8 @@ drwxrwsr-x  3 hectorc admin 4.0K Aug 11 20:00 test_data
 drwxrwsr-x  4 hectorc admin 4.0K Aug 11 18:45 test_exported_data
 ```
 
-- `data`: Main directory for saving rosbags recordings
-- `exported_data`: Main directory to save exported data from rosbags
-- `lost+found`: More info [here](https://unix.stackexchange.com/questions/18154/what-is-the-purpose-of-the-lostfound-folder-in-linux-and-unix)
-- `rosbags_for_testing`: Random rosbags recording used for testing tartan_forklift `data_manager` and `dataset_creator` scripts
-- `test_data` , `test_exported_data`: Analogs to `data` and `exported_data` directories used to test `tartan_forklift` 
+* **`data`** – Main storage location for rosbag recordings.
+* **`exported_data`** – Stores data exported from rosbags.
+* **`lost+found`** – Standard Linux directory for recovered files; see [[this explanation](https://unix.stackexchange.com/questions/18154/what-is-the-purpose-of-the-lostfound-folder-in-linux-and-unix)](https://unix.stackexchange.com/questions/18154/what-is-the-purpose-of-the-lostfound-folder-in-linux-and-unix).
+* **`rosbags_for_testing`** – Contains sample rosbags used for testing `tartan_forklift` scripts (`data_manager` and `dataset_creator`).
+* **`test_data`** / **`test_exported_data`** – Dedicated testing directories. Use these instead of `data` and `exported_data` when developing new features to avoid affecting production data.
