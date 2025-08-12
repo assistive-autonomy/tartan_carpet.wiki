@@ -11,27 +11,15 @@
   - Define an SSH alias in `~/.ssh/config` to access the EIDF-VM if you haven't, add these two aliases to the `config` file and
     Make sure to put your EIDF-VM username
   ```bash
-  Host eidf-gateway
-    HostName eidf-gateway.epcc.ed.ac.uk
-    User <your_eidf_username>
-    IdentityFile ~/.ssh/id_ed25519
-  
-  Host eidf-vm
-    HostName  ```bash
-  Host eidf-gateway
-    HostName eidf-gateway.epcc.ed.ac.uk
-    User <your_eidf_username>
-    IdentityFile ~/.ssh/id_ed25519
-  
-  Host eidf-vm
-    HostName 10.24.7.130
-    User <your_eidf_username>
-    IdentityFile ~/.ssh/id_ed25519
-    ProxyJump eidf-gateway
-  ``` 10.24.7.130
-    User <your_eidf_username>
-    IdentityFile ~/.ssh/id_ed25519
-    ProxyJump eidf-gateway
+    Host eidf-gateway
+      HostName eidf-gateway.epcc.ed.ac.uk
+      User <your_eidf_username>
+      IdentityFile ~/.ssh/id_ed25519
+
+    Host eidf-gateway
+      HostName eidf-gateway.epcc.ed.ac.uk
+      User <your_eidf_username>
+      IdentityFile ~/.ssh/id_ed25519
   ```
 
 ## 1. Start the `data_manager`
