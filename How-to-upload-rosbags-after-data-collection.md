@@ -92,10 +92,11 @@ It is recommended to monitor the process periodically to catch any non-recoverab
 
 ## Troubleshooting
 
-- I've killed (Ctr + c) `upload_rosbags` while uploading
-  Delete the `compressed_rosbags` directory inside each rosbag recording (if any) in `/mnt/sata_ssd_raid/edinburgh`
+### I've accidentally killed `upload_rosbags` while an upload was in process
 
-  Open the most recent `<timestamp>_rosbag_upload.log` file (or search through the terminal logs history) and verify which recordings have been successfully uploaded to the EIDf. You can do this by finding the log `Processing directory:` and scrolling down until you find another log `INFO: Upload completed in N seconds at X Gbps`. If the completion log is not found, this recording was interrupted. Take note of this recording directory name and delete the partly uploaded directory inside eidf-vm.
+Delete the `compressed_rosbags` directory inside each rosbag recording (if any) in `/mnt/sata_ssd_raid/edinburgh`
+
+Open the most recent `<timestamp>_rosbag_upload.log` file (or search through the terminal logs history) and verify which recordings have been successfully uploaded to the EIDf. You can do this by finding the log `Processing directory:` and scrolling down until you find another log `INFO: Upload completed in N seconds at X Gbps`. If the completion log is not found, this recording was interrupted. Take note of this recording directory name and delete the partly uploaded directory inside eidf-vm.
   For example, let's say you have two recordings in the vehicle SSD in `/mnt/sata_ssd_raid/edinburgh/`:
    ```bash
     recording_A
@@ -122,6 +123,9 @@ It is recommended to monitor the process periodically to catch any non-recoverab
      ├── recording_B_2.mcap
      ├── recording_B_3.mcap
      └── compressed_rosbags/
-     
  ```
- Delete `compressed_rosbags` out of recording_B and 
+ Delete the `compressed_rosbags` directory and then log in inside EDIF-VM and remove `recording_B` from `/mnt/vdb/data` (default directory where uploads are stored).
+
+ While all of this is happening, `dataset_creator` should be working in the background making `recording_A` a Segments.ai dataset or doing its S3 backup. 
+
+ 
