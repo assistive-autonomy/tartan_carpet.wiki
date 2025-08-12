@@ -95,21 +95,33 @@ It is recommended to monitor the process periodically to catch any non-recoverab
 - I've killed (Ctr + c) `upload_rosbags` while uploading
   Delete the `compressed_rosbags` directory inside each rosbag recording (if any) in `/mnt/sata_ssd_raid/edinburgh`
 
-  Open the most recent `<timestamp>_rosbag_upload.log` file (or search through the terminal logs history) and verify which recordings have been successfully uploaded to the EIDf. You can do this by finding the keyword `Processing directory:` and scrolling down until you find another log `INFO: Upload completed in N seconds at X Gbps`. Find the recording that was interrupted and delete the partly uploaded directory inside eidf-vm
-  For example, let's say you have two recordings inside `/mnt/sata_ssd_raid/edinburgh/`:
+  Open the most recent `<timestamp>_rosbag_upload.log` file (or search through the terminal logs history) and verify which recordings have been successfully uploaded to the EIDf. You can do this by finding the log `Processing directory:` and scrolling down until you find another log `INFO: Upload completed in N seconds at X Gbps`. If the completion log is not found, this recording was interrupted. Take note of this recording directory name and delete the partly uploaded directory inside eidf-vm.
+  For example, let's say you have two recordings in the vehicle SSD in `/mnt/sata_ssd_raid/edinburgh/`:
    ```bash
     recording_A
      ├── recording_A_0.mcap
      ├── recording_A_1.mcap
      └── recording_A_2.mcap
 
-    2026_recording_B
+    recording_B
      ├── recording_B_0.mcap
      ├── recording_B_1.mcap
      ├── recording_B_2.mcap
      └── recording_B_3.mcap
    ```
 
-  Then you accidentally killed the upload process, you search in the `.log` file 
-  
- 
+  Then you accidentally killed the upload process, you searched in the latest `<timestamp>_rosbag_upload.log` file and found `recording_B` was interrupted. This means there will be a compressed directory inside `recording_B`
+
+ ```bash
+     .
+     .
+     .
+    recording_B
+     ├── recording_B_0.mcap
+     ├── recording_B_1.mcap
+     ├── recording_B_2.mcap
+     ├── recording_B_3.mcap
+     └── compressed_rosbags/
+     
+ ```
+ Delete `compressed_rosbags` out of recording_B and 
