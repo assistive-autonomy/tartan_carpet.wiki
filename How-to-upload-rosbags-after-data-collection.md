@@ -22,7 +22,7 @@
       IdentityFile ~/.ssh/id_ed25519
       ProxyJump eidf-gateway
     ```
-## 1. Start the `data_manager`
+## 1. BEFORE YOU DO ANYTHING: Start the `data_manager`
 
 - Log in to the **EIDF-VM**.
 - Ensure you have set up the `tartan_forklift` keys as described in the [Usage guide](https://github.com/ipab-rad/tartan_forklift/tree/new-sensors-configuration?tab=readme-ov-file#usage-guide).
@@ -95,8 +95,8 @@ It is recommended to monitor the process periodically to catch any non-recoverab
 - I've killed (Ctr + c) `upload_rosbags` while uploading
   Delete the `compressed_rosbags` directory inside each rosbag recording (if any) in `/mnt/sata_ssd_raid/edinburgh`
 
-  A. Open the most recent `<timestamp>_rosbag_upload.log` file (or search through the terminal logs history) and verify which recordings have been successfully uploaded to the EIDf. Find the recording that was interrupted and delete the partly uploaded directory inside eidf-vm
-  For example, you have two recordings inside `/mnt/sata_ssd_raid/edinburgh`:
+  Open the most recent `<timestamp>_rosbag_upload.log` file (or search through the terminal logs history) and verify which recordings have been successfully uploaded to the EIDf. You can do this by finding the keyword `Processing directory:` and scrolling down until you find another log `INFO: Upload completed in N seconds at X Gbps`. Find the recording that was interrupted and delete the partly uploaded directory inside eidf-vm
+  For example, let's say you have two recordings inside `/mnt/sata_ssd_raid/edinburgh/`:
    ```bash
     recording_A
      ├── recording_A_0.mcap
@@ -109,7 +109,7 @@ It is recommended to monitor the process periodically to catch any non-recoverab
      ├── recording_B_2.mcap
      └── recording_B_3.mcap
    ```
-  Then you killed the upload while 2026_recording_b was being uploaded. This means you wills
-l have something
+
+  Then you accidentally killed the upload process, you search in the `.log` file 
   
  
