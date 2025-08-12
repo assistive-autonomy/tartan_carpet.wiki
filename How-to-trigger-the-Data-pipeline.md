@@ -51,4 +51,6 @@ When a rosbag recording is fully uploaded, the `data_manager` (on the EIDF-VM) d
 
 On average, uploading data takes around one hour per terabyte. After the upload completes, the dataset creation process in Segments.ai and the rosbag backup to S3 can take more than six hours per rosbag recording to finish. Once these steps are complete, a log file is saved in the `logs/` directory, and the `data_manager` returns to an idle state, waiting for the next recording to be detected.
 
-It is recommended to monitor the process periodically to catch any non-recoverable errors early. After each dataset is created, the terminal will display a summary showing how many rosbag splits were successfully exported to Segments.ai.
+After the dataset is created, the terminal will display a summary showing how many rosbag splits were successfully exported to Segments.ai.
+
+It is recommended to monitor the process periodically to catch any non-recoverable errors early.
