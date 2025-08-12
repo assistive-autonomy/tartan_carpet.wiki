@@ -10,7 +10,7 @@
     - Follow the "Adding the new SSH Key to your account via the Portal" section in the EIDF's [documentation](https://docs.eidf.ac.uk/access/ssh/)
   - Define an SSH alias in `~/.ssh/config` to access the EIDF-VM if you haven't, add these two aliases to the `config` file and
     Make sure to put your EIDF-VM username
-  ```bash
+    ```bash
     Host eidf-gateway
       HostName eidf-gateway.epcc.ed.ac.uk
       User <your_eidf_username>
