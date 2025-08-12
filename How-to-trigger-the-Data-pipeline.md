@@ -43,11 +43,4 @@ python3 -m upload_rosbags.upload_rosbags \
 - Logs saved in logs directory when complete
 - Monitor periodically in case of errors
 - After each dataset creation, the terminal will display a summary of successfully exported rosbag splits
-"""
 
-# Save to file
-file_path = "/mnt/data/data_pipeline_usage.txt"
-with open(file_path, "w") as f:
-    f.write(readme_content)
-
-file_path
