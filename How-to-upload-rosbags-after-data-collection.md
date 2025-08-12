@@ -81,4 +81,4 @@ It is recommended to monitor the process periodically to catch any non-recoverab
 
 ## Troubleshooting
 
-TODO
+1. I've killed (Ctr + c) `upload_rosbags` 
