@@ -13,12 +13,12 @@
     ```bash
     Host eidf-gateway
       HostName eidf-gateway.epcc.ed.ac.uk
-      User alex
+      User <your_eidf_username>
       IdentityFile ~/.ssh/id_ed25519
   
     Host eidf-vm
       HostName 10.24.7.130
-      User alex
+      User <your_eidf_username>
       IdentityFile ~/.ssh/id_ed25519
       ProxyJump eidf-gateway
     ```
