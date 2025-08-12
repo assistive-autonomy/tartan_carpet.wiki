@@ -3,6 +3,23 @@
 
 **Dataset**: A Segments.ai dataset consisting of multiple _sequences_, where each sequence maps directly to a single rosbag split from a rosbag recording
 
+## Requirements
+- Ensure the vehicle's server has SSH access to your user in the EIDF-VM.
+  The `lxo` machine has its SSH config file in `~/.ssh/config`, ensure `User` points to your username
+  in both `eidf-gateway` and `eidf-vm`:
+  ```bash
+  Host eidf-gateway
+    HostName eidf-gateway.epcc.ed.ac.uk
+    User alex
+    IdentityFile ~/.ssh/id_ed25519
+  
+  Host eidf-vm
+    HostName 10.24.7.130
+    User alex
+    IdentityFile ~/.ssh/id_ed25519
+    ProxyJump eidf-gateway
+  ```
+
 ## 1. Start the `data_manager`
 
 - Log in to the **EIDF-VM**.
