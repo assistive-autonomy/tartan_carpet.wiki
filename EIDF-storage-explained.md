@@ -17,4 +17,4 @@ drwxrwsr-x  4 hectorc admin 4.0K Aug 11 18:45 test_exported_data
 * **`exported_data`** – Stores data exported from rosbags.
 * **`lost+found`** – Standard Linux directory for recovered files; see [[this explanation](https://unix.stackexchange.com/questions/18154/what-is-the-purpose-of-the-lostfound-folder-in-linux-and-unix)](https://unix.stackexchange.com/questions/18154/what-is-the-purpose-of-the-lostfound-folder-in-linux-and-unix).
 * **`rosbags_for_testing`** – Contains sample rosbags used for testing `tartan_forklift` scripts (`data_manager` and `dataset_creator`).
-* **`test_data`** / **`test_exported_data`** – Dedicated testing directories. Use these instead of `data` and `exported_data` when developing new features to avoid affecting production data.
+* **`test_data`** / **`test_exported_data`** – Dedicated testing directories. Use these instead of `data` and `exported_data` when developing new features on `tartan_forkift` to avoid playing with production data.
