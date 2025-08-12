@@ -79,6 +79,29 @@ After the dataset is created, the terminal will display a summary showing how ma
 
 It is recommended to monitor the process periodically to catch any non-recoverable errors early.
 
+## 5. Do the checks
+
+- Verify if a new dataset is available in Segments.ai.
+  - Open the `<timestamap>_data_manager.log` inside the logs directory and search for these keywords:
+    - `skipped sequences:` If found, this means these 
+  - This also means the exported data was uploaded successfully to the S3, in this case
+    to `exported-rosbag-data` bucket
+- Open a new terminal and run `./runtime.sh aws s3 ls s3://rosbags-backup` The name of the recording should be listed.
+  Verify either in the terminal logs or in the `.log file` inside the `logs` directory
+
+
 ## Troubleshooting
 
-1. I've killed (Ctr + c) `upload_rosbags` 
+- I've killed (Ctr + c) `upload_rosbags` while uploading
+  Delete the `compressed` directory inside each rosbag recording in `/mnt/sata_ssd_raid/edinburgh`
+
+  A. Open the most recent `<timestamp>_rosbag_upload.log` file (or search through the terminal logs history) and verify which recordings have been successfully uploaded to the EIDf. Find the recording that was interrupted and delete the partly uploaded directory inside eidf-vm
+  For example, you have two recordings inside `/mnt/sata_ssd_raid/edinburgh`:
+   ```bash
+    2026_recording_a
+    2026_recording_b
+   ```
+  Then you killed the upload while 2026_recording_b was being uploaded. This means you wills
+l have something
+  
+ 
