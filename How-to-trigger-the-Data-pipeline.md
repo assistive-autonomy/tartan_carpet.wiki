@@ -1,6 +1,7 @@
 ## Glossary
 
 **Rosbag recording**: A directory containing all the `.mcap` rosbag splits and the `metadata.yaml`
+
 **Dataset**: Segments.ai dataset composed of sequences where each sequence maps directly to a rosbag split in the rosbag recording
 
 ## 1. Start the `data_manager`
