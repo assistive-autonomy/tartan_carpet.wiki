@@ -18,4 +18,4 @@ drwxrwsr-x  4 hectorc admin 4.0K Aug 11 18:45 test_exported_data
 - `data`: Main directory for saving rosbags recordings
 - `exported_data`: Main directory to save exported data from rosbags
 - `lost+found`: More info [here](https://unix.stackexchange.com/questions/18154/what-is-the-purpose-of-the-lostfound-folder-in-linux-and-unix)
-- `rosbags_for_testing`: Random rosbags recording used for testing tartan_forklift
+- `rosbags_for_testing`: Random rosbags recording used for testing tartan_forklift `data_manager` and `dataset_creator` scripts
