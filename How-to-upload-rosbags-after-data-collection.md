@@ -1,5 +1,5 @@
 ## Glossary
-**Rosbag recording**: A folder that contains all `.mcap` rosbag split files along with a `metadata.yaml file.
+**Rosbag recording**: A folder that contains all `.mcap` rosbag split files along with a `metadata.yaml` file.
 
 **Dataset**: A Segments.ai dataset consisting of multiple _sequences_, where each sequence maps directly to a single rosbag split from a rosbag recording
 
