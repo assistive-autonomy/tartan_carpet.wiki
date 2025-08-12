@@ -8,10 +8,10 @@
 - Log in to the **EIDF-VM**.
 - Ensure you have set up the `tartan_forklift` keys as described in the [Usage guide](https://github.com/ipab-rad/tartan_forklift?tab=readme-ov-file#usage-guide).
 - Use the **admin** S3 account keys and secret from the EIDF Project [dashboard](https://portal.eidf.ac.uk/project/view/eidf150).
-- Set the following environment variables:
+- Set the following environment variables in your `dataset_keys.env` :
   ```bash
-  export AWS_BUCKET_NAME=exported-rosbag-data
-  export AWS_ROSBAG_BACKUP_BUCKET_NAME=rosbags-backup
+  AWS_BUCKET_NAME=exported-rosbag-data
+  AWS_ROSBAG_BACKUP_BUCKET_NAME=rosbags-backup
   ```
 
 Start the `data_manager`:
