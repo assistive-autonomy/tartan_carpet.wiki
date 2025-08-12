@@ -41,7 +41,7 @@ python3 -m upload_rosbags.upload_rosbags   --config ./upload_rosbags/upload_conf
 
 ## 3. What happens next
 
-When a rosbag is fully uploaded, the `data_manager` (on the EIDF-VM) detects it and automatically:
+When a rosbag recording is fully uploaded, the `data_manager` (on the EIDF-VM) detects it and automatically:
 - Creates a dataset in Segments.ai.
 - Backs up the rosbag to S3.
 
