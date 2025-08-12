@@ -20,7 +20,7 @@
       HostName eidf-gateway.epcc.ed.ac.uk
       User <your_eidf_username>
       IdentityFile ~/.ssh/id_ed25519
-  ```
+   ```
 
 ## 1. Start the `data_manager`
 
