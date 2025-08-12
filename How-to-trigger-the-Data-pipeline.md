@@ -1,4 +1,3 @@
-# How to trigger the Data pipeline
 
 1. Run the data_manager
 - Log in to the EIDF-VM.
