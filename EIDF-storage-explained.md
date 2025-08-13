@@ -1,3 +1,5 @@
+# EDIF SSD storage
+
 The 100 TB SSD is mounted at `/mnt/vdb` inside the EIDF virtual machine and contains the following directories:
 
 ```bash
