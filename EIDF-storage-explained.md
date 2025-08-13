@@ -15,11 +15,11 @@ drwxrwsr-x  3 hectorc admin 4.0K Aug 11 20:00 test_data
 drwxrwsr-x  4 hectorc admin 4.0K Aug 11 18:45 test_exported_data
 ```
 
-* **`data`** – Main storage location for rosbag recordings.
-* **`exported_data`** – Stores data exported from rosbags.
-* **`lost+found`** – Standard Linux directory for recovered files; see [[this explanation](https://unix.stackexchange.com/questions/18154/what-is-the-purpose-of-the-lostfound-folder-in-linux-and-unix)](https://unix.stackexchange.com/questions/18154/what-is-the-purpose-of-the-lostfound-folder-in-linux-and-unix).
-* **`rosbags_for_testing`** – Contains sample rosbags used for testing `tartan_forklift` scripts (`data_manager` and `dataset_creator`).
-* **`test_data`** / **`test_exported_data`** – Dedicated testing directories. Use these instead of `data` and `exported_data` when developing new features on `tartan_forkift` to avoid playing with production data.
+- `data`: Main storage location for rosbag recordings.
+- `exported_data`: Stores data exported from rosbags.
+- `lost+found`: Standard Linux directory for recovered files; see [[this explanation](https://unix.stackexchange.com/questions/18154/what-is-the-purpose-of-the-lostfound-folder-in-linux-and-unix)](https://unix.stackexchange.com/questions/18154/what-is-the-purpose-of-the-lostfound-folder-in-linux-and-unix).
+- `rosbags_for_testing`: Contains sample rosbags used for testing `tartan_forklift` scripts (`data_manager` and `dataset_creator`).
+- `test_data` / `test_exported_data`:  Dedicated testing directories. Use these instead of `data` and `exported_data` when developing new features on `tartan_forkift` to avoid playing with production data.
 
 
 
@@ -35,9 +35,9 @@ Run `aws s3 ls`, you will see the following S3 buckets:
 2025-07-01 16:17:11 test-rosbags-backup
 ```
 
-`**exported-rosbag-data**`: Bucket where the exported data of a recording is stored so Segments.ai can have access to images and point clouds. This should be an exact mirror of `/mnt/vdb/exported_data` on the EIDF's SSD
+- `exported-rosbag-data`: Bucket where the exported data of a recording is stored so Segments.ai can have access to images and point clouds. This should be an exact mirror of `/mnt/vdb/exported_data` on the EIDF's SSD
 
-`**rosbags-backup**`: Bucket for storing all rosbag recordings. This should be an exact mirror of `/mnt/vdb/data` on the EIDF's SSD
+- `rosbags-backup`: Bucket for storing all rosbag recordings. This should be an exact mirror of `/mnt/vdb/data` on the EIDF's SSD
 
 See this [guide](https://docs.eidf.ac.uk/services/s3/) from EIDF about S3 for further reference
 
