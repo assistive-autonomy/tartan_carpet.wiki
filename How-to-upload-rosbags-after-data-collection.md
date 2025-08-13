@@ -90,42 +90,130 @@ It is recommended to monitor the process periodically to catch any non-recoverab
   Verify either in the terminal logs or in the `.log file` inside the `logs` directory
 
 
+
 ## Troubleshooting
 
-### I've accidentally killed `upload_rosbags` while an upload was in process
+### I accidentally killed `upload_rosbags` while an upload was in progress
 
-Delete the `compressed_rosbags` directory inside each rosbag recording (if any) in `/mnt/sata_ssd_raid/edinburgh`
+Open the most recent `<timestamp>_rosbag_upload.log` file (or search through the terminal log history) and check which recordings were successfully uploaded to the EIDF. You can do this by finding the log entry `Processing directory:` and scrolling down until you see `INFO: Upload completed in N seconds at X Gbps`. If there is no completion log for a given recording, that recording was interrupted. Take note of the interrupted recording’s directory name and DELETE the partially uploaded directory from the EIDF-VM at `/mnt/vdb/exported_data`.
 
-Open the most recent `<timestamp>_rosbag_upload.log` file (or search through the terminal logs history) and verify which recordings have been successfully uploaded to the EIDf. You can do this by finding the log `Processing directory:` and scrolling down until you find another log `INFO: Upload completed in N seconds at X Gbps`. If the completion log is not found, this recording was interrupted. Take note of this recording directory name and delete the partly uploaded directory inside eidf-vm.
-  For example, let's say you have two recordings in the vehicle SSD in `/mnt/sata_ssd_raid/edinburgh/`:
-   ```bash
-    recording_A
-     ├── recording_A_0.mcap
-     ├── recording_A_1.mcap
-     └── recording_A_2.mcap
+You also need to DELETE the `compressed_rosbags` directory inside the interrupted rosbag recording directory on the vehicle’s server.
 
-    recording_B
-     ├── recording_B_0.mcap
-     ├── recording_B_1.mcap
-     ├── recording_B_2.mcap
-     └── recording_B_3.mcap
-   ```
+Additionally, before re-running `upload_rosbags`, remove any successfully uploaded recordings from the vehicle’s SSD to avoid uploading duplicates that are already stored on the EIDF-VM.
 
-  Then you accidentally killed the upload process, you searched in the latest `<timestamp>_rosbag_upload.log` file and found `recording_B` was interrupted. This means there will be a compressed directory inside `recording_B`
+For example, if you have two recordings on the vehicle SSD under `/mnt/sata_ssd_raid/edinburgh/`:
 
- ```bash
-     .
-     .
-     .
-    recording_B
-     ├── recording_B_0.mcap
-     ├── recording_B_1.mcap
-     ├── recording_B_2.mcap
-     ├── recording_B_3.mcap
-     └── compressed_rosbags/
- ```
- Delete the `compressed_rosbags` directory and then log in inside EDIF-VM and remove `recording_B` from `/mnt/vdb/data` (default directory where uploads are stored).
+```bash
+recording_A
+    ├── recording_A_0.mcap
+    ├── recording_A_1.mcap
+    └── recording_A_2.mcap
 
- While all of this is happening, `dataset_creator` should be working in the background making `recording_A` a Segments.ai dataset or doing its S3 backup. 
+recording_B
+    ├── recording_B_0.mcap
+    ├── recording_B_1.mcap
+    ├── recording_B_2.mcap
+    └── recording_B_3.mcap
+```
 
- 
+If you accidentally killed the upload process and found in the latest `<timestamp>_rosbag_upload.log` that `recording_B` was interrupted, there will be a compressed directory inside it:
+
+```bash
+recording_B
+    ├── recording_B_0.mcap
+    ├── recording_B_1.mcap
+    ├── recording_B_2.mcap
+    ├── recording_B_3.mcap
+    └── compressed_rosbags/
+```
+
+Delete the `compressed_rosbags` directory and then log in to the EIDF-VM to DELETE `recording_B` from `/mnt/vdb/data` (default directory where uploads are stored).
+
+To resume, delete `recording_A` from the vehicle’s SSD (`/mnt/sata_ssd_raid/edinburgh`) and run `upload_rosbags` again.
+
+While you are doing this, `dataset_creator` may still be running in the background, either creating a Segments.ai dataset from `recording_A`, performing its S3 backup, or processing a recording that has already finished.
+
+### Data manager crashes midway
+
+If the data manager crashes, you need to manually trigger each module in the data pipeline (`tartan_rosbag_exporter`, `create_dataset`, and `s3_backup_agent`) for every recording that was interrupted or not yet processed.
+
+Check the latest `<timestamp>_data_manager.log` to find the point of failure.
+
+Note: The following commands should be run inside the Docker container.
+
+#### If the process crashes at Rosbag export
+
+You will know this if the last `INFO` log is:
+
+```
+INFO: New recording found: <your_rosbag_recording_path>, extracting data...
+```
+
+Run `tartan_rosbag_exporter` manually:
+
+```bash
+ros2 run ros2_bag_exporter bag_exporter --ros-args \
+  -p rosbags_directory:=./rosbags/<your_recording_directory> \
+  -p output_directory:=./exported_data \
+  -p config_file:=./config/av_sensor_export_config.yaml
+```
+
+Depending on the size of the recording, this process may take several hours.
+
+When it finishes, the name of the directory where the rosbag was exported will be displayed. The format will be `<recording_name>-<timestamp>`.
+For example:  
+If the recording is `2025_12_03-13_10_05_recording_A`, the exported directory will be `recording_A_2025_12_03-13_10_05`.
+
+Make a note of this path for the next steps.
+
+#### If the process crashes at Dataset creation
+
+Follow these steps:
+
+- In Segments.ai, remove the created dataset. This will usually be at the top of the dashboard, but double-check.
+- Delete the exported directory inside `/mnt/vdb/exported_data/`.
+
+Then run `dataset_creator` manually:
+
+```bash
+dataset_creator --export_directory ./exported_data/<your_exported_directory>   --recording_directory ./rosbags/<your_recording_directory>   --dataset_attributes_file ./config/dataset_attributes.json
+```
+
+### Doing an S3 backup
+
+Since `s3_backup_agent` runs in parallel while datasets from other recordings are being created, you will need to check the logs to see which recordings were not fully backed up.
+
+Search for:
+
+```
+INFO: Enqueuing /opt/ros_ws/rosbags/<your_recording> for S3 backup
+```
+
+and check the upload progress:
+
+```
+[BackupAgent] Uploading <your_recording> [current/total] ...
+```
+
+For example, if `data_manager` enqueued the recording `2025_08_12-12_22_49_meadows`:
+
+```bash
+INFO: Enqueuing /opt/ros_ws/rosbags/2025_08_12-12_22_49_meadows for S3 backup
+```
+
+and the logs show the last upload was 6/32:
+
+```bash
+2025-08-12 22:20:25 DEBUG: [BackupAgent] 2025_08_12-12_22_49_meadows [5/32] uploaded in 100.83 s at 684.97 Mbps
+2025-08-12 22:20:25 DEBUG: [BackupAgent] Uploading 2025_08_12-12_22_49_meadows  [6/32] ...
+```
+
+then this recording needs to be backed up again.
+
+Run:
+
+```bash
+s3_backup_agent --recordings_list /opt/ros_ws/rosbags/2025_08_12-12_22_49_meadows
+```
+
+Since the script accepts a list of recordings, you can identify all remaining unbacked recordings and provide them at once. Always use absolute paths. It is best to run this command after completing both rosbag export and dataset creation.
