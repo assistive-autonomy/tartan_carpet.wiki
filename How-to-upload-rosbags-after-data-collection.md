@@ -90,6 +90,74 @@ It is recommended to monitor the process periodically to catch any non-recoverab
 
 
 
+## Create a Dataset manual (old way just for context and reference)
+
+## Export your ROS bags
+
+The modules expect exported data before creating a sample. You can export your rosbags with the following command:
+
+```bash
+cd /opt/ros_ws
+
+ros2 run ros2_bag_exporter bag_exporter --ros-args \
+  -p rosbags_directory:=./rosbags/<my_recording_directory> \
+  -p output_directory:=./exported_data \
+  -p config_file:=./config/av_sensor_export_config.yaml
+```
+
+The [config/av_sensor_export_config.yaml](./config/av_sensor_export_config.yaml) is the default config file that tells `ros2_bag_exporter` which sensor topics and data formats to use.
+
+The exporter will create a directory inside `exported_data/`. This directory will contain:
+
+- Extracted point clouds (`.pcd`)
+- Images (`.jpg`)
+- `export_metadata.yaml`
+
+We'll refer to this directory as `<data_directory>`.
+
+#### Add a multi-sensor sequence sample
+
+Create a new dataset on the Segments.ai platform if you haven't already. For consistency, name the dataset exactly the same as your exported `<data_directory>` directory. On Segments.ai, datasets follow the format `organisation_name/dataset_name`. Therefore, your full `dataset_name` should be `UniversityOfEdinburgh/<data_directory>_name`, where `UniversityOfEdinburgh` is the organisation name currently in use. This naming convention helps keep your exported data and Segments.ai datasets aligned.
+
+1. **Extract the Ego Trajectory from the ROSbag**
+
+    ```bash
+    generate_ego_trajectory <my_path_to_rosbag.mcap> <data_directory>
+    ```
+
+    A `.tum` file with the same name as your rosbag should appear in `<data_directory>`.
+
+2. **Upload Data to S3**
+
+    To upload the extracted data to either EIDF or Segments.ai AWS S3, run:
+
+    ```bash
+    upload_data <dataset_name> <data_directory> eidf
+    # Or
+    upload_data <dataset_name> <data_directory> segments
+    ```
+
+    If no S3 organisation is specified, `eidf` is used by default.
+
+    After the upload, you should see an `upload_metadata.json` file inside `<data_directory>`.
+
+3. **Add a multi-sensor sample to Segments.ai**
+
+    Run the script:
+
+    ```bash
+    add_segmentsai_sample <dataset_name> <sequence_name> <data_directory>
+    ```
+
+    where:
+
+    - `<dataset_name>`: The full dataset name on Segments.ai
+    - `<sequence_name>`: Desired sequence name for the multi-sensor sample
+        - Ensure the sequence name is unique within your dataset; otherwise, the sample will not be uploaded
+    - `<data_directory>`: Directory with the extracted rosbags and metadata files
+
+If successful, you will see your new sequence listed in the _Samples_ tab on your dataset page.
+
 ## Troubleshooting
 
 ### I accidentally killed `upload_rosbags` while an upload was in progress
