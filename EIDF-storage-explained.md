@@ -25,7 +25,7 @@ drwxrwsr-x  4 hectorc admin 4.0K Aug 11 18:45 test_exported_data
 
 ## EIDF S3 storage
 
-To run this command, open a `tartan_forklift` Docker with `runtime. Then run `aws s3 ls` or any other `aws` CLI command.
+To run this command, open a `tartan_forklift` Docker with `runtime.sh bash` Then run `aws s3 ls` or any other `aws` CLI command.
 Run `aws s3 ls`, you will see the following S3 buckets:
 
 ```bash
