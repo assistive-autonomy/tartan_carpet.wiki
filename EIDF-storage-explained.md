@@ -34,7 +34,7 @@ Run `aws s3 ls`, you will see the following S3 buckets:
 2025-07-01 16:17:11 test-rosbags-backup
 ```
 
-- `exported-rosbag-data`: Bucket where the exported data of a recording is stored so Segments.ai can have access to images and point clouds. This should be an exact mirror of `/mnt/vdb/exported_data` on the EIDF's SSD. All files listed here map dierctoy to a Dataset in Segments.ai
+- `exported-rosbag-data`: Bucket where the exported data of a recording is stored so Segments.ai can have access to images and point clouds. This should be an exact mirror of `/mnt/vdb/exported_data` on the EIDF's SSD. All files listed here map directly to a Dataset in Segments.ai
 
 - `rosbags-backup`: Bucket for storing all rosbag recordings. This should be an exact mirror of `/mnt/vdb/data` on the EIDF's SSD
 
