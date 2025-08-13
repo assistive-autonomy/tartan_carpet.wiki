@@ -82,12 +82,11 @@ It is recommended to monitor the process periodically to catch any non-recoverab
 ## 5. Do the checks
 
 - Verify if a new dataset is available in Segments.ai.
-  - Open the `<timestamap>_data_manager.log` inside the logs directory and search for these keywords:
-    - `skipped sequences:` If found, this means these 
-  - This also means the exported data was uploaded successfully to the S3, in this case
-    to `exported-rosbag-data` bucket
-- Open a new terminal and run `./runtime.sh aws s3 ls s3://rosbags-backup` The name of the recording should be listed.
-  Verify either in the terminal logs or in the `.log file` inside the `logs` directory
+  - Additionally, open the `<timestamap>_data_manager.log` inside the logs directory and search for these logs keywords:
+    - `skipped sequences:` If found, there should be a list of the sequences there were not able to be converted to a Segments.ai sample
+     - Take note of the issues for further debugging
+- Open a new terminal and run `./runtime.sh aws s3 ls s3://exported-rosbag-data`. The name of the recording export should be listed. This should be consistent with the dataset name in Segments.ai.
+- Open a new terminal and run `./runtime.sh aws s3 ls s3://rosbags-backup`. The name of the recording should be listed.
 
 
 
