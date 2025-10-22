@@ -26,7 +26,7 @@
 
 - Log in to the **EIDF-VM**.
 - Make sure tartan_forklift is cloned and cd into its directory.
-- Ensure you have set up the `tartan_forklift` keys as described in the [Usage guide](https://github.com/ipab-rad/tartan_forklift/tree/main?tab=readme-ov-file#usage-guide).
+- Ensure you have set up the `tartan_forklift` keys as described in the [Usage guide](https://github.com/ipab-rad/tartan_forklift/tree/main?tab=readme-ov-file#usage-guide---data-pipeline).
 - Use the **admin** S3 account keys and secret from the EIDF Project [dashboard](https://portal.eidf.ac.uk/project/view/eidf150).
 - Set the following environment variables in your `dataset_keys.env` :
   ```bash
