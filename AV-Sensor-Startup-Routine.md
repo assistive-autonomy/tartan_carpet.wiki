@@ -14,7 +14,7 @@ Before performing a data gathering run:
 
 1. DBW will complain about calibration if the main battery was disconnected, do a short "calibration lap" for a few minutes.
 1. Ensure you have GPS signal and av_ntrip says it's all okay
-1. Record a mock rosbag record_rosbag.sh -n test_before_departure
+1. Record a mock rosbag `record_rosbag.sh -n test_before_departure`
     - On the recorded bag do `ros2 bag info <name> | grep  -E  'points|camera/image_*|tf_static` and see if the count of messages +- match the duration of the rosbag
 1. Approach the starting line, start recording and allow the car to be static for around 15 secs `record_rosbag.sh -n <from>-<to>`
 
