@@ -1,3 +1,9 @@
+# LIO-SAM tuning
+From Yingyu WANG:
+
+> Attached is parameters explanation and tuning guidance of LIO-SAM. If you hope the published optimized poses are defined in ENU/UTM coordinates,  please read "Convert local pose (0,0,0) to real-world WGS84 (lat/lon) or UTM" part, and pay attention to the publish /datum topic when you collect datasets. Please tell me if you have any questions or need to explain more about these notes.
+About ROS2 and the C++ version of my code, it is starting to be implemented now. While writing my thesis, I propose a new algorithm that has improved efficiency and keeps the same accuracy as my previous Occupancy-SLAM algorithm. Currently, this algorithm is written in MATLAB. I plan to implement this algorithm using C++ and ROS2, and then it can be integrated into your full pipeline to obtain high-accuracy local maps in point cloud, but it will take some time. I will keep you updated on the progress. Please tell me what you think about this part.
+
 ## LIO-SAM Parameters and Tuning Guide
 
 Written by Yingyu WANG, 15 Sep, 2025
